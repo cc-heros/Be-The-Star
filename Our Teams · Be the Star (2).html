@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Teams · Be the Star</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600&family=Outfit:wght@200;300;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0d17;--ink:#fff;--soft:#d6d9e6;--mute:#9aa0b8;--rose:#e8b94a;--dusk:#6d7bb8;--card:#141827;--line:#2a2f45;--good:#8ee0b5;--warn:#ffc58f;--f:"Readex Pro",system-ui,sans-serif;--fh:"El Messiri","Readex Pro",serif;--fn:"Outfit","Readex Pro",sans-serif}
+html[lang=ar]{--f:"Readex Pro",system-ui,sans-serif;--fh:"El Messiri","Readex Pro",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1100px 560px at 50% -12%,rgba(232,185,74,.16),transparent 62%),radial-gradient(800px 500px at 100% 100%,rgba(109,123,184,.12),transparent 60%),var(--bg);background-attachment:fixed;min-height:100vh;color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2,.big{font-family:var(--fh);text-wrap:balance}
+h1{font-weight:600;letter-spacing:0;font-size:clamp(30px,5vw,52px);line-height:1.15;margin:0 0 8px}
+h2{font-weight:500;font-size:22px;line-height:1.3;margin:0 0 14px}
+p{margin:0 0 10px;color:var(--soft);max-width:68ch}
+.small{font-size:13px;color:var(--mute)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.lang{display:flex;justify-content:flex-end;margin-bottom:10px}
+.lang button{min-height:40px;padding:6px 14px;font-size:14px;border-radius:99px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:22px 0}
+.names button{text-align:start;font-weight:500;font-family:var(--f)}
+.names button.on{border-color:#ffcf5c;background:#3d3320;color:#ffcf5c;box-shadow:0 0 0 2px rgba(255,207,92,.35)}
+.lead{border-style:dashed;color:var(--mute)}.names button.lead.on{color:#ffcf5c}
+.gate{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gate input{font-size:22px;letter-spacing:.3em;width:150px;min-height:48px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:#070910;text-align:center;direction:ltr}
+.go{background:#ffcf5c;color:#0b0d17;border:0;font-weight:600}.go:hover{background:#ffd978}.go:disabled{opacity:.55;cursor:default}.gate input:focus-visible{outline-color:#ffcf5c}
+.err{color:var(--rose);min-height:24px;margin-top:8px}
+.star{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:linear-gradient(100deg,#2a2412,#141827);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-top:8px}
+.star svg{flex:none}.star .imp{margin-inline-start:auto}
+.sv{font-size:20px;font-weight:600;font-family:var(--f)}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.chip{display:inline-block;padding:4px 12px;border-radius:99px;font-size:14px;font-weight:600;white-space:nowrap}
+.Pass{background:#1f3a2e;color:var(--good)}.Fail{background:#3d2420;color:var(--warn)}.Stretch{background:#2a2412;color:var(--rose)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;margin-top:22px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:inset 0 1px 0 rgba(232,185,74,.08)}
+.big{font-family:var(--fn);font-weight:300;font-size:clamp(64px,10vw,104px);line-height:1;margin:6px 0}
+.delta{font-weight:600}.up{color:var(--good)}.down{color:var(--warn)}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.fig{position:relative;min-height:260px;direction:ltr}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-inline-end:6px;background:var(--rose)}
+.legend i.t{background:none;border-top:2px dashed var(--dusk)}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.meter .val{font-family:var(--fn);font-size:36px;font-weight:300}
+.bar{height:8px;border-radius:9px;background:#2a2f45;overflow:hidden;margin:8px 0}
+.bar b{display:block;height:100%;background:var(--rose);border-radius:9px}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-top:20px}
+ul.tips{margin:0;padding-inline-start:20px;padding-inline-end:0;color:var(--soft)}ul.tips li{margin-bottom:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--soft)}
+.check input{width:22px;height:22px;accent-color:var(--rose);flex:none;margin-top:3px}
+.check label.done{color:var(--mute);text-decoration:line-through}
+.prog{font-family:var(--fh);font-size:26px;font-weight:300}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:end;white-space:nowrap}
+th{color:var(--mute);font-weight:500;font-size:13px}
+th:first-child,td:first-child{text-align:start}
+.scroll{overflow-x:auto}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px}
+.wall{position:fixed;inset:-20%;z-index:0;pointer-events:none;display:flex;flex-wrap:wrap;align-content:flex-start;gap:28px 46px;padding:20px;transform:rotate(-9deg);overflow:hidden}
+.wall span{font-family:var(--fh);font-weight:600;white-space:nowrap;line-height:1.1;opacity:.06;color:var(--rose)}
+.wall span:nth-child(3n){color:var(--dusk);opacity:.09}.wall span:nth-child(4n){font-weight:300}
+main{position:relative;z-index:1}
+.quote{display:flex;gap:14px;align-items:center;border:1px solid #4a3d1c;background:rgba(24,24,30,.78);border-radius:18px;padding:16px 20px;margin:4px 0 18px}
+.quote .q{font-family:var(--fh);font-size:clamp(19px,2.6vw,26px);font-weight:500;line-height:1.35;color:#fff}
+.quote .qs{font-size:13px;color:var(--rose);margin-bottom:2px}
+.box,.star{backdrop-filter:blur(2px)}
+@media(prefers-reduced-motion:no-preference){.quote{animation:qin .7s ease both}@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+.brand{font-weight:800;color:#ffcf5c;display:flex;align-items:center;gap:12px;letter-spacing:-.01em}html[lang=ar] .brand{font-weight:700;letter-spacing:0}.brand svg{flex:none;width:clamp(30px,4.5vw,46px);height:auto}
+.fb{margin-top:20px}.fb .stats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+.fb .stat{background:#0f1220;border:1px solid var(--line);border-radius:12px;padding:8px 14px}.fb .stat b{font-family:var(--fn);font-size:22px;font-weight:500;display:block}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}.en ul{padding-left:20px;padding-right:0}
+ul.good li::marker{color:var(--good)}ul.work li::marker{color:var(--warn)}
+.scn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.scn>div{padding:14px 16px}.scn .was{background:#2a1c18}.scn .say{background:#14261f}
+.scn .lb{font-size:12px;font-weight:600;margin-bottom:4px}.scn .was .lb{color:var(--warn)}.scn .say .lb{color:var(--good)}
+.scn .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--rose);color:#0b0d17;font-weight:700;font-size:13px;align-items:center;justify-content:center;margin-bottom:6px}
+.scn .say p,.scn .was p{color:var(--ink);margin:0}
+.calls td:first-child{white-space:normal}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}.tab{border-radius:99px;font-weight:600;padding:8px 18px}.tab.on{background:#ffcf5c;border-color:#ffcf5c;color:#0b0d17;box-shadow:0 0 0 3px rgba(255,207,92,.25)}.tab.on .small{color:#5a4310}
+.tab.sup{border-style:dashed;color:#7cc7ff;border-color:#2d5677}.tab.sup.on{background:#7cc7ff;border-color:#7cc7ff;color:#0f1a26;box-shadow:0 0 0 3px rgba(124,199,255,.25)}
+.supv{--sb:#7cc7ff}.supv .brand{color:var(--sb)}.supv .kpi{border-top:3px solid #2d5677}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.kv{font-family:var(--fn);font-size:clamp(28px,3.6vw,40px);font-weight:300;line-height:1.15;margin:4px 0}
+.race{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rc{position:relative;border-top:4px solid var(--tc);overflow:hidden}.rc::after{content:"";position:absolute;inset:auto -40px -60px auto;width:160px;height:160px;border-radius:50%;background:var(--tc);opacity:.08}
+.rk{font-size:26px;line-height:1}.rn{font-weight:600;font-size:18px;color:var(--tc);margin-top:6px}
+.mini{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}.mini b{color:var(--ink);font-weight:500}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:6px 0 14px;direction:ltr}
+.pd{text-align:center;border-radius:14px 14px 6px 6px;padding:12px 8px;background:#1a1e30;border:1px solid var(--line)}
+.pd.p1{order:2;padding-top:26px;background:linear-gradient(180deg,#1d3a55,#1a1e30);border-color:#2d5677}.pd.p2{order:1}.pd.p3{order:3}
+.pm{font-size:28px;line-height:1}.pnm{font-weight:600;font-size:14px;margin-top:6px;line-height:1.3}.pv{font-family:var(--fn);font-size:24px;font-weight:300;color:#7cc7ff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.heat td,.heat th{padding:5px 4px;text-align:center}.heat td:first-child,.heat th:first-child{text-align:start;padding-inline-end:14px}
+.hc span{display:inline-block;min-width:48px;padding:5px 6px;border-radius:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.heat tr.tg td{font-weight:600;padding-top:16px;text-align:start;border-bottom:1px solid var(--line)}
+.hkey{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}.hkey i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.race{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.two,.scn{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.meters{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.bar b{transition:width .8s ease}}
+.names[hidden]{display:none!important}.names[hidden]+.gate{margin-top:22px}
+.tls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 22px}
+.tl{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--tc);border-radius:16px;padding:14px 16px}
+.tlm{font-size:26px;line-height:1}.tlb{flex:1}.tln{font-weight:600;font-size:18px;color:var(--tc)}
+.tlr{text-align:end}.tlv{font-family:var(--fn);font-size:30px;font-weight:300;line-height:1.1}
+@media(max-width:760px){.tls{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.tl{animation:up .5s cubic-bezier(.2,.8,.2,1) both}.tl:nth-child(2){animation-delay:.08s}.tl:nth-child(3){animation-delay:.16s}.tlm{display:inline-block;animation:bob 2.6s ease-in-out infinite}}
+
+/* ===== options (Gold Night) ===== */
+.tabs{display:inline-flex!important;gap:4px!important;padding:5px;border-radius:99px;background:#0f1220;border:1px solid #2a2f45;box-shadow:inset 0 1px 0 rgba(232,185,74,.08)}
+.tab{border:0!important;background:transparent!important;color:var(--soft);font-family:var(--fh);font-size:16px;padding:8px 20px!important;min-height:40px}
+.tab:hover{color:#ffcf5c;transform:none!important}
+.tab.on{background:linear-gradient(135deg,#ffd978,#e8b94a 55%,#b8862a)!important;color:#0b0d17!important;box-shadow:0 4px 18px rgba(232,185,74,.35)!important}
+.tab.sup{color:#7cc7ff;border:0!important}.tab.sup.on{background:linear-gradient(135deg,#a9dcff,#7cc7ff 55%,#3f8fd0)!important;color:#0b0d17!important;box-shadow:0 4px 18px rgba(124,199,255,.35)!important}
+.names{gap:12px!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important}
+.names button{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 14px;border-radius:14px;background:linear-gradient(160deg,#171b2d,#10131f);border:1px solid #262b40;position:relative;overflow:hidden}
+.names button::after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#ffd978,#b8862a);opacity:0;transition:opacity .2s}
+html[dir=rtl] .names button::after{inset:0 0 0 auto}
+.names button:hover{border-color:#4a3d1c;box-shadow:0 6px 20px rgba(0,0,0,.35),0 0 0 1px rgba(232,185,74,.15)}
+.names button:hover::after,.names button.on::after{opacity:1}
+.ini{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--fn);font-weight:500;font-size:14px;color:#ffcf5c;border:1.5px solid rgba(232,185,74,.55);background:rgba(232,185,74,.06)}
+.names button.on{border-color:#e8b94a!important;background:linear-gradient(160deg,#2a2412,#151827)!important;color:#ffe6a3!important;box-shadow:0 0 0 1px rgba(232,185,74,.4),0 8px 26px rgba(232,185,74,.18)!important}
+.names button.on .ini{background:linear-gradient(135deg,#ffd978,#e8b94a);color:#0b0d17;border-color:transparent}
+.names button.lead{border-style:dashed!important;border-color:#4a3d1c!important;background:transparent!important;justify-content:center}
+.names button.lead.on{color:#ffcf5c!important}
+.gate input{border-radius:14px;background:#0a0c15;border-color:#2a2f45;font-family:var(--fn);letter-spacing:.4em}
+.go{border-radius:14px;background:linear-gradient(135deg,#ffd978,#e8b94a 55%,#b8862a)!important;font-family:var(--fh);font-size:17px;padding:10px 22px;box-shadow:0 4px 18px rgba(232,185,74,.3)}
+.lang button{font-family:var(--fh)}
+/* ===== motion ===== */
+.spark{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.spark i{position:absolute;bottom:-20px;width:8px;height:8px;background:#ffcf5c;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .wall{animation:drift 80s linear infinite alternate}@keyframes drift{from{transform:rotate(-9deg) translate(0,0)}to{transform:rotate(-9deg) translate(-6%,-4%)}}
+ .spark i{animation:rise linear infinite}@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.7}90%{opacity:.5}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+ .brand svg{animation:tw 3.2s ease-in-out infinite;transform-origin:50% 55%}@keyframes tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(18deg);filter:drop-shadow(0 0 10px rgba(255,207,92,.7))}}
+ .supv .brand svg{animation-name:twb}@keyframes twb{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(18deg);filter:drop-shadow(0 0 10px rgba(124,199,255,.7))}}
+ .star>svg{animation:spinS 9s linear infinite}@keyframes spinS{to{transform:rotate(360deg)}}
+ .fx{animation:up .6s cubic-bezier(.2,.8,.2,1) both}@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+ .names button,.tab,.go{transition:transform .18s,box-shadow .18s,background .18s}.names button:hover,.tab:hover{transform:translateY(-3px)}.go:hover{transform:scale(1.04)}
+ .tab.on,.names button.on{animation:pop .35s ease}@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+ .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
+ .dot{opacity:0;animation:fade .4s ease forwards;animation-delay:1.1s}@keyframes fade{to{opacity:1}}
+ .pd{animation:podium .8s cubic-bezier(.2,.9,.3,1.3) both}.pd.p2{animation-delay:.15s}.pd.p3{animation-delay:.25s}@keyframes podium{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+ .pd.p1{animation:podium .8s cubic-bezier(.2,.9,.3,1.3) .35s both,glow 2.4s ease-in-out 1.2s infinite}@keyframes glow{50%{box-shadow:0 0 22px 2px rgba(124,199,255,.35)}}
+ .pm,.rk{display:inline-block;animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px) rotate(-6deg)}}
+ .hc span{animation:cell .4s ease both;animation-delay:calc(var(--i,0)*12ms)}@keyframes cell{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+ .rc::after{animation:orb 6s ease-in-out infinite alternate}@keyframes orb{to{transform:translate(-20px,-14px) scale(1.15)}}
+ .chip.Stretch{animation:shine 2.5s ease-in-out infinite}@keyframes shine{50%{box-shadow:0 0 14px rgba(232,185,74,.55)}}
+ .bar b{animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both}@keyframes grow{from{width:0}}
+}
+</style>
+</head>
+<body>
+<div class="wall" id="wall" aria-hidden="true"></div>
+<div class="spark" id="spark" aria-hidden="true"></div>
+<main id="app"><section class="band"><h1>Be the Star · كن النجم</h1><p>Loading… جارٍ التحميل…</p></section></main>
+<script>
+window.onerror=function(m,u,l){var b=document.getElementById('app');if(b)b.insertAdjacentHTML('beforeend','<section class="band"><p style="color:#e8b94a">Something went wrong / حدث خطأ: '+String(m).replace(/</g,'&lt;')+' (line '+l+')</p></section>')};
+</script>
+<script>
+{
+const D={"teams": [{"en": "Hussain Team", "ar": "فريق حسين", "lead": "e71b48da130200783dd6c03554a12b643afc937bd9db674324c000b189afc476", "agents": [{"n": "Abdullah Al Balushi", "h": "d84136ed3081592e049f62168a60e7a0f9039e3072dcac8cbe4054a522aeeea7", "r": [{"m": "Mar", "p": "Started end of Mar", "q": 4.37, "f": 5, "s": 5, "c": 4.8}, {"m": "Apr", "p": "Pass", "q": 4.47, "f": 5, "s": 5, "c": 4.8}, {"m": "May", "p": "—", "q": 3.63, "f": 3, "s": 5, "c": 3.55}, {"m": "Jun", "p": "—", "q": 4.1, "f": 5, "s": 5, "c": 4.64}, {"m": "Jul", "p": "Pass", "q": 4.8, "f": 5, "s": 5, "c": 4.92}, {"m": "Aug", "p": "—", "q": 4.66, "f": 5, "s": 5, "c": 4.87}, {"m": "Sep", "p": "—", "q": 4.34, "f": 5, "s": 5, "c": 4.74}, {"m": "Oct", "p": "—", "q": 4.41, "f": 5, "s": 5, "c": 4.76}]}, {"n": "Waad Al Balushi", "h": "bcd7dddaf951959ebf6076a3a594b426a246d3bffe13339b10d04e45f222e011", "r": [{"m": "Mar", "p": "Pass", "q": 4.89, "f": 5, "s": 4, "c": 4.8}, {"m": "Apr", "p": "Pass", "q": 4.66, "f": 5, "s": 5, "c": 4.86}, {"m": "May", "p": "Pass", "q": 4.86, "f": 5, "s": 5, "c": 4.94}, {"m": "Jun", "p": "Stretch", "q": 4.95, "f": 5, "s": 5, "c": 4.98}, {"m": "Jul", "p": "Stretch", "q": 5, "f": 5, "s": 5, "c": 5}, {"m": "Aug", "p": "Pass", "q": 4.96, "f": 5, "s": 5, "c": 4.98}, {"m": "Sep", "p": "Pass", "q": 4.8, "f": 5, "s": 5, "c": 4.92}, {"m": "Oct", "p": "Stretch", "q": 4.98, "f": 5, "s": 5, "c": 4.99}]}, {"n": "Eshraq Al Maskari", "h": "8c9a013ab70c0434313e3e881c310b9ff24aff1075255ceede3f2c239c231623", "r": [{"m": "Mar", "p": "Pass", "q": 4.64, "f": 5, "s": 4, "c": 4.9}, {"m": "Apr", "p": "Pass", "q": 4.15, "f": 4, "s": 5, "c": 4.21}, {"m": "May", "p": "Pass", "q": 4.75, "f": 5, "s": 5, "c": 4.9}, {"m": "Jun", "p": "Pass", "q": 4.76, "f": 5, "s": 5, "c": 4.9}, {"m": "Jul", "p": "Pass", "q": 4.87, "f": 5, "s": 3, "c": 4.65}, {"m": "Aug", "p": "Fail", "q": 4.51, "f": 5, "s": 5, "c": 4.81}, {"m": "Sep", "p": "Fail", "q": 4.57, "f": 4, "s": 4, "c": 4.23}, {"m": "Oct", "p": "Fail", "q": 3.98, "f": 4, "s": 4, "c": 3.99}]}, {"n": "Abdulrahman Al Rawahi", "h": "15fc36b3e80b9d7f87f7dc90cd7a2845c5d8501c30f03379fcf14154f1680380", "r": [{"m": "Mar", "p": "Started end of Mar", "q": 4.33, "f": 3.33, "s": 5, "c": 3.4}, {"m": "Apr", "p": "Pass", "q": 4.23, "f": 4, "s": 5, "c": 4.24}, {"m": "May", "p": "Pass", "q": 4.34, "f": 5, "s": 5, "c": 4.74}, {"m": "Jun", "p": "Pass", "q": 4.74, "f": 5, "s": 5, "c": 4.89}, {"m": "Jul", "p": "Pass", "q": 4.87, "f": 5, "s": 5, "c": 4.95}, {"m": "Aug", "p": "Fail", "q": 4.68, "f": 5, "s": 5, "c": 4.87}, {"m": "Sep", "p": "Fail", "q": 3.8, "f": 5, "s": 5, "c": 4.52}, {"m": "Oct", "p": "Fail", "q": 4.54, "f": 4, "s": 5, "c": 4.37}]}, {"n": "Ruba Bani Araba", "h": "c45c01c3885bc08666959321f2baa506550c313732851f871e977b1cef564e98", "r": [{"m": "Mar", "p": "Fail", "q": 4.46, "f": 3.75, "s": 4, "c": 3.7}, {"m": "Apr", "p": "Pass", "q": 4.14, "f": 4, "s": 4, "c": 4.06}, {"m": "May", "p": "Pass", "q": 4.18, "f": 5, "s": 5, "c": 4.67}, {"m": "Jun", "p": "Fail", "q": 4.06, "f": 5, "s": 4, "c": 4.48}, {"m": "Jul", "p": "Fail", "q": 2.75, "f": 5, "s": 5, "c": 4.1}, {"m": "Aug", "p": "Fail", "q": 4.32, "f": 5, "s": 1, "c": 4.13}, {"m": "Sep", "p": "Fail", "q": 4.76, "f": 5, "s": 4, "c": 4.75}, {"m": "Oct", "p": "Fail", "q": 3.7, "f": 4, "s": 4, "c": 3.88}]}, {"n": "Amal Al Ghammari", "h": "c5cb1d3a85997f4c3b4daaffe1535c046c0711464466c19aa053ddc37d636d0c", "r": [{"m": "Mar", "p": "Started end of Mar", "q": 3.84, "f": 3.33, "s": 5, "c": 3.2}, {"m": "Apr", "p": "Fail", "q": 4.01, "f": 2, "s": 3, "c": 3}, {"m": "May", "p": "Pass", "q": 4, "f": 5, "s": 5, "c": 4.6}, {"m": "Jun", "p": "Fail", "q": 4.03, "f": 5, "s": 5, "c": 4.61}, {"m": "Jul", "p": "Fail", "q": 4.48, "f": 5, "s": 2, "c": 4.34}, {"m": "Aug", "p": "Fail", "q": 4.21, "f": 5, "s": 5, "c": 4.24}, {"m": "Sep", "p": "Fail", "q": 3.75, "f": 5, "s": 5, "c": 4.5}, {"m": "Oct", "p": "Fail", "q": 3.74, "f": 3, "s": 5, "c": 3.6}]}, {"n": "Reem Al Jabri", "h": "00b8f2fdf1fbd1d01c27daf50e1a0b0329c0ebdf20ea0721a8a7fb1ec2b07953", "r": [{"m": "Apr", "p": "Fail", "q": 3.47, "f": 3, "s": 5, "c": 3.5}, {"m": "May", "p": "Fail", "q": 4.11, "f": 4, "s": 5, "c": 4.19}, {"m": "Jun", "p": "Pass", "q": 4.82, "f": 5, "s": 5, "c": 4.93}, {"m": "Jul", "p": "Fail", "q": 4.81, "f": 5, "s": 4, "c": 4.77}, {"m": "Aug", "p": "Fail", "q": 4.46, "f": 5, "s": 2, "c": 4.33}, {"m": "Sep", "p": "Fail", "q": 4.55, "f": 5, "s": 4, "c": 4.67}, {"m": "Oct", "p": "Fail", "q": 4.48, "f": 5, "s": 5, "c": 4.79}]}, {"n": "Hadeer Al Balushi", "h": "07f554bd2c907d98b2ef1c5b339cc56d6825eb142e431b313d809c44e5af7a9c", "r": [{"m": "Mar", "p": "Pass", "q": 4.38, "f": 5, "s": 4, "c": 4.6}, {"m": "Apr", "p": "Pass", "q": 4.23, "f": 5, "s": 4, "c": 4.5}, {"m": "May", "p": "Pass", "q": 4.62, "f": 5, "s": 5, "c": 4.85}, {"m": "Jun", "p": "Pass", "q": 4.76, "f": 5, "s": 5, "c": 4.9}, {"m": "Jul", "p": "Fail", "q": 4.77, "f": 5, "s": 3, "c": 4.61}, {"m": "Aug", "p": "Fail", "q": 4.76, "f": 5, "s": 3, "c": 4.61}, {"m": "Sep", "p": "Fail", "q": 4.57, "f": 4, "s": 4, "c": 4.23}, {"m": "Oct", "p": "Fail", "q": 3.98, "f": 4, "s": 4, "c": 3.99}]}, {"n": "Safa Al Farsi", "h": "187e96763937a4e2c3461ae642b88a030f513fb3e9cd7e44d99144cd23328f4b", "r": [{"m": "Jul", "p": "Pass", "q": 4.97, "f": 5, "s": 5, "c": 4.99}, {"m": "Aug", "p": "Pass", "q": 4.87, "f": 5, "s": 5, "c": 4.95}, {"m": "Sep", "p": "Fail", "q": 4.85, "f": 4, "s": 5, "c": 4.49}, {"m": "Oct", "p": "Pass", "q": 4.65, "f": 5, "s": 5, "c": 4.86}]}]}, {"en": "Hajer Team", "ar": "فريق هاجر", "lead": "9ec5adcb162fea7bdcefce818598776ef77423ee0f29bcbe8d5f564b7bd47703", "agents": [{"n": "Aisha Al Bahluli", "h": "93495fae156b676965a8fb31a17936bb0ddce8cde3fd738a9575b4b494805af1", "r": [{"m": "Mar", "p": "Pass", "q": 4.36, "f": 4.0, "s": 5.0, "c": 4.3}, {"m": "Apr", "p": "Pass", "q": 4.53, "f": 4.0, "s": 5.0, "c": 4.4}, {"m": "May", "p": "Pass", "q": 4.77, "f": 5.0, "s": 5.0, "c": 4.91}, {"m": "Jun", "p": "Pass", "q": 4.84, "f": 5.0, "s": 5.0, "c": 4.94}, {"m": "Jul", "p": "Pass", "q": 4.81, "f": 5.0, "s": 5.0, "c": 4.92}, {"m": "Aug", "p": "Pass", "q": 4.76, "f": 5.0, "s": 5.0, "c": 4.91}, {"m": "Sep", "p": "Pass", "q": 4.58, "f": 5.0, "s": 5.0, "c": 4.83}, {"m": "Oct", "p": "Fail", "q": 4.81, "f": 4.0, "s": 5.0, "c": 4.48}]}, {"n": "Akram Al Siyabi", "h": "bf30ed96384de5c4c3e9ca7626bd81ec350074281b86c8c839041b783ff945c0", "r": [{"m": "Mar", "p": "Fail", "q": 3.45, "f": 4.0, "s": 5.0, "c": 3.9}, {"m": "Apr", "p": "Fail", "q": 3.86, "f": 2.0, "s": 5.0, "c": 3.2}, {"m": "May", "p": "Pass", "q": 4.14, "f": 5.0, "s": 5.0, "c": 4.65}, {"m": "Jun", "p": "Fail", "q": 4.09, "f": 4.0, "s": 5.0, "c": 4.19}, {"m": "Jul", "p": "Fail", "q": 4.82, "f": 4.0, "s": 0.0, "c": 3.73}, {"m": "Aug", "p": "Fail", "q": 4.8, "f": 5.0, "s": 1.0, "c": 4.32}, {"m": "Sep", "p": "Fail", "q": 3.94, "f": 3.0, "s": 5.0, "c": 3.68}, {"m": "Oct", "p": "Fail", "q": 3.89, "f": 5.0, "s": 5.0, "c": 4.56}]}, {"n": "Al Moayed Al Sawaie", "h": "f035af22c045803b21d3ac8bed1abf09690ad8fbdc86e172ee5fdc5e9bb8bafa", "r": [{"m": "Mar", "p": "Pass", "q": 4.71, "f": 5.0, "s": 5.0, "c": 4.9}, {"m": "Apr", "p": "Pass", "q": 4.77, "f": 5.0, "s": 5.0, "c": 4.9}, {"m": "May", "p": "Pass", "q": 4.83, "f": 5.0, "s": 5.0, "c": 4.93}, {"m": "Jun", "p": "Pass", "q": 4.72, "f": 5.0, "s": 5.0, "c": 4.89}, {"m": "Jul", "p": "Pass", "q": 4.92, "f": 5.0, "s": 5.0, "c": 4.97}, {"m": "Aug", "p": "Pass", "q": 4.81, "f": 5.0, "s": 5.0, "c": 4.93}, {"m": "Sep", "p": "Pass", "q": 4.89, "f": 5.0, "s": 5.0, "c": 4.96}, {"m": "Oct", "p": "Pass", "q": 4.79, "f": 5.0, "s": 5.0, "c": 4.92}]}, {"n": "Al Muntasir Al Sabahi", "h": "ef4cf73add6b6f476ece3477b6235878bc8a0de65fe7f561200ebac7f18db18a", "r": [{"m": "Mar", "p": "Pass", "q": 4.69, "f": 5.0, "s": 5.0, "c": 4.9}, {"m": "Apr", "p": "Pass", "q": 4.87, "f": 4.0, "s": 5.0, "c": 4.5}, {"m": "May", "p": "Pass", "q": 4.83, "f": 5.0, "s": 5.0, "c": 4.93}, {"m": "Jun", "p": "Stretch", "q": 4.97, "f": 5.0, "s": 5.0, "c": 4.99}, {"m": "Jul", "p": "Stretch", "q": 4.99, "f": 5.0, "s": 5.0, "c": 5.0}, {"m": "Aug", "p": "Stretch", "q": 5.0, "f": 5.0, "s": 5.0, "c": 5.0}, {"m": "Sep", "p": "Pass", "q": 4.91, "f": 5.0, "s": 5.0, "c": 4.96}, {"m": "Oct", "p": "Stretch", "q": 4.98, "f": 5.0, "s": 5.0, "c": 4.99}]}, {"n": "Aseel Al Raisi", "h": "1be1c6f083ce2c0ec0a52f12fed482e6af2e43ea9654612369a8b88dbb56602b", "r": [{"m": "Mar", "p": "Fail", "q": 4.07, "f": 2.0, "s": 5.0, "c": 3.3}, {"m": "Apr", "p": "Pass", "q": 4.57, "f": 5.0, "s": 5.0, "c": 4.83}, {"m": "May", "p": "Pass", "q": 4.7, "f": 5.0, "s": 5.0, "c": 4.88}, {"m": "Jun", "p": "Pass", "q": 4.85, "f": 5.0, "s": 5.0, "c": 4.94}, {"m": "Jul", "p": "Pass", "q": 4.87, "f": 5.0, "s": 5.0, "c": 4.95}, {"m": "Aug", "p": "Fail", "q": 4.76, "f": 4.0, "s": 5.0, "c": 4.46}, {"m": "Sep", "p": "Fail", "q": 4.43, "f": 4.0, "s": 4.0, "c": 4.17}, {"m": "Oct", "p": "Pass", "q": 4.84, "f": 5.0, "s": 5.0, "c": 4.94}]}, {"n": "Mohammed Al Musalmi", "h": "5cf8851c40c563fb84e5e1be4c3a95b6dcf1c704ee53ffe39b827b50c3690d9f", "r": [{"m": "May", "p": "Pass", "q": 4.68, "f": 5.0, "s": 5.0, "c": 4.87}, {"m": "Jun", "p": "—", "q": 3.52, "f": 5.0, "s": 5.0, "c": 4.41}, {"m": "Jul", "p": "—", "q": 2.32, "f": 5.0, "s": 5.0, "c": 3.93}, {"m": "Aug", "p": "Pass", "q": 4.89, "f": 5.0, "s": 5.0, "c": 4.96}, {"m": "Sep", "p": "—", "q": 4.24, "f": 5.0, "s": 5.0, "c": 4.7}, {"m": "Oct", "p": "Pass", "q": 4.74, "f": 5.0, "s": 5.0, "c": 4.89}]}, {"n": "Harib Al Salti", "h": "826958d9ae5a8605475285cc32d4dddaee9b1638abb90d6a55cc2345414aa6c3", "r": [{"m": "Mar", "p": "Stretch", "q": 4.97, "f": 5.0, "s": 5.0, "c": 5.0}, {"m": "Apr", "p": "Pass", "q": 4.85, "f": 5.0, "s": 5.0, "c": 4.9}, {"m": "May", "p": "Pass", "q": 4.85, "f": 5.0, "s": 5.0, "c": 4.94}, {"m": "Jun", "p": "Stretch", "q": 4.97, "f": 5.0, "s": 5.0, "c": 4.99}, {"m": "Jul", "p": "Pass", "q": 4.98, "f": 5.0, "s": 5.0, "c": 4.99}, {"m": "Aug", "p": "Stretch", "q": 4.99, "f": 5.0, "s": 5.0, "c": 5.0}, {"m": "Sep", "p": "Stretch", "q": 4.93, "f": 5.0, "s": 5.0, "c": 4.97}, {"m": "Oct", "p": "Pass", "q": 4.91, "f": 5.0, "s": 4.0, "c": 4.81}]}, {"n": "Ijlal Al Riyami", "h": "d896af65d5b6b01300e22d3778efe9dc777fcde29ff9a6f2dd04242a7b0367ac", "r": [{"m": "Mar", "p": "Stretch", "q": 5.0, "f": 5.0, "s": 5.0, "c": 5.0}, {"m": "Apr", "p": "Pass", "q": 4.62, "f": 5.0, "s": 5.0, "c": 4.85}, {"m": "May", "p": "Stretch", "q": 4.97, "f": 5.0, "s": 5.0, "c": 4.99}, {"m": "Jun", "p": "Pass", "q": 4.23, "f": 5.0, "s": 5.0, "c": 4.69}, {"m": "Jul", "p": "Pass", "q": 4.95, "f": 5.0, "s": 5.0, "c": 4.98}, {"m": "Aug", "p": "Stretch", "q": 4.93, "f": 5.0, "s": 5.0, "c": 4.97}, {"m": "Sep", "p": "Stretch", "q": 4.99, "f": 5.0, "s": 5.0, "c": 5.0}, {"m": "Oct", "p": "Pass", "q": 4.97, "f": 5.0, "s": 4.0, "c": 4.84}]}, {"n": "Sara Al Hooti", "h": "fbc2df761a47f935597a71c5fddf280683d271b4a85de2d5338e7b82c994a05c", "r": [{"m": "Apr", "p": "Fail", "q": 4.17, "f": 3.0, "s": 4.0, "c": 3.62}, {"m": "May", "p": "Pass", "q": 4.61, "f": 5.0, "s": 5.0, "c": 4.84}, {"m": "Jun", "p": "Fail", "q": 4.66, "f": 4.0, "s": 4.0, "c": 4.26}, {"m": "Jul", "p": "Pass", "q": 4.73, "f": 5.0, "s": 5.0, "c": 4.89}, {"m": "Aug", "p": "Fail", "q": 4.84, "f": 5.0, "s": 3.0, "c": 4.64}, {"m": "Sep", "p": "Fail", "q": 4.65, "f": 4.0, "s": 5.0, "c": 4.41}, {"m": "Oct", "p": "Fail", "q": 4.12, "f": 5.0, "s": 5.0, "c": 4.65}]}]}, {"en": "Noora Team", "ar": "فريق نورة", "lead": "7768e375a15e957a64adf43f42e9c54666a035ab58596e198a4a497bb17d65e8", "agents": [{"n": "Mohammed Al Asmi", "h": "f343a80aafa11416dbea660c9adb5728982363a1db46756a4c4c86849048088b", "r": [{"m": "Mar", "p": "Pass", "q": 4.62, "f": 5.0, "s": 5.0, "c": 4.85}, {"m": "Apr", "p": "Pass", "q": 4.35, "f": 4.0, "s": 4.0, "c": 4.14}, {"m": "May", "p": "Pass", "q": 4.6, "f": 5.0, "s": 5.0, "c": 4.84}, {"m": "Jun", "p": "Pass", "q": 4.85, "f": 5.0, "s": 5.0, "c": 4.94}, {"m": "Jul", "p": "Pass", "q": 4.85, "f": 5.0, "s": 5.0, "c": 4.94}, {"m": "Aug", "p": "Pass", "q": 4.77, "f": 5.0, "s": 5.0, "c": 4.91}, {"m": "Sep", "p": "Pass", "q": 4.91, "f": 5.0, "s": 5.0, "c": 4.96}, {"m": "Oct", "p": "Pass", "q": 4.76, "f": 5.0, "s": 5.0, "c": 4.9}]}, {"n": "Ghadeer Al Zadjali", "h": "882555fb1b4a06b0e0ad699fe6c767eabe3859f85273c58992e0057ba0dacb2c", "r": [{"m": "Mar", "p": "Pass", "q": 4.66, "f": 4.0, "s": 4.0, "c": 4.26}, {"m": "Apr", "p": "Pass", "q": 4.12, "f": 4.0, "s": 5.0, "c": 4.2}, {"m": "May", "p": "Pass", "q": 4.68, "f": 5.0, "s": 5.0, "c": 4.87}, {"m": "Jun", "p": "Fail", "q": 3.42, "f": 5.0, "s": 5.0, "c": 4.37}, {"m": "Jul", "p": "Fail", "q": 4.62, "f": 5.0, "s": 5.0, "c": 4.85}, {"m": "Aug", "p": "Fail", "q": 4.64, "f": 5.0, "s": 4.0, "c": 4.71}, {"m": "Sep", "p": "Fail", "q": 3.53, "f": 5.0, "s": 5.0, "c": 4.41}, {"m": "Oct", "p": "Fail", "q": 4.24, "f": 4.0, "s": 4.0, "c": 4.1}]}, {"n": "Nasra Al Battashi", "h": "f68a11527b819bdf3658377dab1ea309bb5c6eefe69bb751e4b59b277cc29a7d", "r": [{"m": "Mar", "p": "Pass", "q": 4.42, "f": 4.0, "s": 5.0, "c": 4.32}, {"m": "Apr", "p": "Fail", "q": 4.36, "f": 2.0, "s": 3.0, "c": 3.1}, {"m": "May", "p": "Fail", "q": 4.47, "f": 4.0, "s": 5.0, "c": 4.34}, {"m": "Jun", "p": "Pass", "q": 4.76, "f": 5.0, "s": 5.0, "c": 4.91}, {"m": "Jul", "p": "Fail", "q": 4.79, "f": 5.0, "s": 4.0, "c": 4.77}, {"m": "Aug", "p": "Fail", "q": 4.66, "f": 5.0, "s": 4.0, "c": 4.71}, {"m": "Sep", "p": "Fail", "q": 2.43, "f": 5.0, "s": 5.0, "c": 3.97}, {"m": "Oct", "p": "Fail", "q": 4.17, "f": 5.0, "s": 5.0, "c": 4.67}]}, {"n": "Ysmina Al Buaiqi", "h": "c8bcad7f2864e0f66e4f8441c5547e899da3efcc43256c4be51280bb072cb018", "r": [{"m": "May", "p": "Pass", "q": 4.02, "f": 5.0, "s": 5.0, "c": 4.61}, {"m": "Jun", "p": "Pass", "q": 4.77, "f": 5.0, "s": 5.0, "c": 4.91}, {"m": "Jul", "p": "Pass", "q": 4.78, "f": 5.0, "s": 5.0, "c": 4.91}, {"m": "Aug", "p": "Fail", "q": 4.44, "f": 5.0, "s": 5.0, "c": 4.78}, {"m": "Sep", "p": "Fail", "q": 4.61, "f": 5.0, "s": 4.0, "c": 4.69}, {"m": "Oct", "p": "Fail", "q": 4.08, "f": 4.0, "s": 5.0, "c": 4.18}]}]}], "fb": {"Abdullah Al Balushi": {"calls": 8, "qa": 4.41, "fcr": 100, "s": ["Proper greeting and confident tone", "Good closing script", "Customer verification mostly correct"], "i": ["Confirm the purpose of the call with the customer", "Show real empathy, not generic phrases", "Give accurate information (contract renewal, MDU timeline)", "Select the correct call reason", "Introduce retention offers gradually and explain the new package benefits"], "sc": [["Customer wanted to terminate because of slow speed and accumulated bills. The agent went straight to termination and recorded the reason as \"high cost\".", "\"I'm sorry about the slow speed and the bills, I understand how frustrating this is. Before we go ahead, let me check the speed issue and review the bill with you.\" Try to solve first, then record the real reason (slow speed + bills)."], ["Shift location: customer was told the contract renews for 1 year, but the customer has a 2-year contract.", "\"Your contract will be renewed for 2 years. The installation will be scheduled once the connections are confirmed in your area; for buildings (MDU) it can take up to 3 weeks.\""]], "x": [], "att": ["Lateness & absence discussed.", "Be on time for shift start and back from breaks on time.", "Inform the TL in advance of any absence or delay.", "Follow the attendance policy; repeated lateness/absence will be followed up."], "cl": [["Retention offers accepted", 4.08, 1], ["Pending", 3.92, 1], ["Bill Adjustment", 4.45, 1], ["Due amount info", 4.83, 1], ["Device is Faulty", 4.88, 1], ["Due amount info", 4.64, 1], ["Commitment is over", 4.57, 1], ["Shift Location Info", 3.94, 1]]}, "Abdulrahman Al Rawahi": {"calls": 8, "qa": 4.54, "fcr": 88, "s": ["Very clear explanations and strong call control", "Correct verification and procedures", "High QA scores on most calls"], "i": ["Show empathy (0 on two calls)", "Ask if the service is for home or business before explaining packages", "Tell the customer about WhatsApp before closing", "Tell the customer to call back if the payment is not updated within 24 hours", "Avoid interrupting the customer"], "sc": [["Customer asked about internet for his shop; the agent explained Home packages instead of Business packages.", "\"Is the service for your home or for your business?\" Then explain the Business packages and their prices."], ["Customer's Shahid service stopped because the subscription expired; no empathy was shown.", "\"I'm sorry your Shahid service stopped, I understand that's inconvenient. It happened because the subscription period ended,"]], "x": ["Close with: \"You can also reach us on WhatsApp for this or any other inquiry.\""], "att": ["Lateness & absence discussed.", "Be on time for shift start and back from breaks on time.", "Inform the TL in advance of any absence or delay.", "Follow the attendance policy; repeated lateness/absence will be followed up."], "cl": [["Understanding Bill", 4.96, 1], ["Slow Speed", 4.68, 0], ["Packages business Info", 3.1, 1], ["Slow Speed", 4.85, 1], ["Retention offers rejected", 4.85, 1], ["Slow Speed", 4.85, 1], ["OBB Issue", 4.58, 1], ["shahid", 4.47, 1]]}, "Amal Al Ghammari": {"calls": 8, "qa": 3.74, "fcr": 75, "s": ["Good greeting and closing script", "Professional tone on most calls"], "i": ["Confirm the purpose of the call", "Show empathy and apologize when the customer is upset", "Ask probing questions to find the root cause", "Never promise a ticket unless you actually raise it", "Check the interaction history before repeating troubleshooting", "Stay calm with angry customers", "Don't leave the customer on hold without an answer", "Use \"please / if you don't mind\" and don't interrupt"], "sc": [["Repeat caller (slow speed) said he had called many times. The agent repeated the same troubleshooting and told him a ticket would be raised, but only an interaction was created.", "Check the history first: \"I can see you contacted us 2 days ago and the basic steps were done, so let's go to the next step (factory reset).\" If a ticket is needed, raise it and give the ticket number."], ["Customer asked about Jawwy TV; the agent put him on hold and the customer hung up without an answer.", "\"Jawwy TV has been discontinued by Awasr. As an alternative, you can upgrade to a package at the same price and get a Shahid code.\""], ["Upset customer during an outage; the agent reacted negatively instead of calming him.", "\"I completely understand, being without internet is frustrating. There is an outage in your area and the team is working on it. I apologize for the inconvenience.\""]], "x": [], "att": ["Lateness & absence discussed.", "Be on time for shift start and back from breaks on time.", "Inform the TL in advance of any absence or delay.", "Follow the attendance policy; repeated lateness/absence will be followed up."], "cl": [["Understanding Bill", 4.79, 1], ["Due amount info", 4.8, 1], ["Slow Speed", 4.07, 1], ["Bill Adjustment", 4.92, 1], ["Slow Speed", 4.09, 1], ["Slow Speed", 2.44, 1], ["Outage/Cable Cut", 3.48, 0], ["Jawwy TV", 1.3, 0]]}, "Hadeer Al Balushi": {"calls": 8, "qa": 3.98, "fcr": 88, "s": ["Good greeting, tone and closing", "Resolves most calls correctly"], "i": ["ALWAYS verify the customer before sharing any account details (critical)", "Confirm the purpose of the call", "Show more empathy", "Tell the customer about the 24-hour payment update and WhatsApp", "Inform about early termination fees if under contract", "Ask full probing questions on technical issues", "Select the correct call reason"], "sc": [["Shift location call: account information was shared without verifying the caller (score 0 – compliance breach).", "\"Before I check, may I have your name and Civil ID to verify the account, please?\" No details before verification."], ["Customer wanted to terminate; was not told about early termination fees.", "\"Since your account is still under contract, please note that early termination fees will apply.\""], ["Fixed voice activation issue; basic checks were not asked.", "\"Are the cables connected properly? What lights are showing on the device? Have you tried calling the landline number to test it?\""]], "x": [], "att": ["Lateness & absence discussed.", "Be on time for shift start and back from breaks on time.", "Inform the TL in advance of any absence or delay.", "Follow the attendance policy; repeated lateness/absence will be followed up."], "cl": [["Paid/Not updated", 4.6, 1], ["Paid/Re-Activated", 4.79, 1], ["Wi-Fi Keeps Disconnecting", 4.75, 1], ["Slow Speed", 4.75, 1], ["Follow up TT", 4.75, 1], ["shift location info", 0.0, 1], ["Termnation", 4.5, 1], ["Fixed Voice", 3.73, 0]]}, "Eshraq Al Maskari": {"calls": 8, "qa": 4.48, "fcr": 100, "s": ["Clear, professional calls with high scores", "Good verification and resolution on most calls"], "i": ["Ask the customer for the account holder's name instead of saying it", "Avoid unnecessary or personal details", "Use polite phrases, not commands", "Do troubleshooting before accepting a disconnection", "Write the disconnection reason in the comments", "Give complete information (e.g. Qpay)", "Avoid interrupting the customer"], "sc": [["Customer with a pending disconnection complained of very slow speed; no troubleshooting was done and no effort was made to retain him.", "\"I'm sorry the speed is slow. Let's do a few quick checks now; I'm confident we can improve it.\" Run the troubleshooting and write the reason in the comments."], ["Shahid issue: the agent went into unnecessary personal details instead of escalating by email.", "\"I'll send your request to the concerned department by email, and they will follow up with you.\""]], "x": ["When asking for action: \"Could you please restart the router, if you don't mind?\""], "att": ["Lateness & absence discussed.", "Be on time for shift start and back from breaks on time.", "Inform the TL in advance of any absence or delay.", "Follow the attendance policy; repeated lateness/absence will be followed up."], "cl": [["Retention offers accepted", 4.91, 1], ["Promotions", 4.88, 1], ["shahed", 3.92, 1], ["OBB Issue/Inside the House", 4.75, 1], ["Pending", 3.29, 1], ["Qpay", 4.53, 1], ["Due amount info", 4.78, 1], ["Slow Speed", 4.81, 1]]}, "Reem Al Jabri": {"calls": 8, "qa": 4.48, "fcr": 100, "s": ["Excellent offer explanation to a new customer (5/5)", "Clear calls on follow-ups and billing"], "i": ["Stop interrupting the customer; let them finish", "Confirm the purpose of the call", "Verify the caller professionally", "Show more empathy", "Offer additional services and mention WhatsApp", "Give correct contract info (renews for 2 years)", "Sound confident, not hesitant; avoid abrupt endings"], "sc": [["Mesh issue: the agent interrupted often, the explanation was confusing, and the customer was asked to be next to the modem when guidance could be done on the call.", "Let the customer finish, then: \"Let's set it up together using the Deco app; please connect the Mesh devices to power and I'll guide you step by step.\" Don't give an estimated end time for your shift; say: \"If you call back, my colleagues will help you with the procedure.\""], ["Shift location: the customer was interrupted, not told the contract renews for 2 years, and the call ended abruptly.", "\"Please note your contract will be renewed for 2 years.\" Close properly: \"Is there anything else I can help you with?\""]], "x": [], "att": ["Lateness & absence discussed.", "Be on time for shift start and back from breaks on time.", "Inform the TL in advance of any absence or delay.", "Follow the attendance policy; repeated lateness/absence will be followed up."], "cl": [["Due amount info", 4.83, 1], ["Follow up TT", 4.88, 1], ["OBB Issue/Outside House", 4.78, 1], ["Slow Speed", 4.78, 1], ["Follow up TT", 4.92, 1], ["Shift Location Info", 3.46, 1], ["New customer", 5.0, 1], ["mesh", 3.2, 1]]}, "Ruba Bani Araba": {"calls": 8, "qa": 3.7, "fcr": 88, "s": ["Good greeting and verification", "Clear handling on follow-up calls"], "i": ["Avoid interrupting the customer", "Present retention offers gradually", "Check the interaction history and area status first", "Use second-level troubleshooting on repeat calls", "Select the correct disposition", "Offer additional assistance and mention WhatsApp", "Show more empathy; avoid rushing"], "sc": [["Area outage: the agent asked the customer to do troubleshooting instead of checking the area status first.", "Check the area status first: \"I can see there is an outage in your area; the team is working on it. I'm sorry for the inconvenience.\""], ["Repeat call (website/app access): the agent interrupted, asked the problem again, and did not check the previous interaction (score 0).", "\"I see you called before and the steps were shared with you. Let's go to the next step.\" Then select the correct call reason."], ["Retention: the customer was offered OMR 2 discount for one year straight away.", "Start with the package benefits and lower offers first, and only use the discount if needed."]], "x": [], "att": ["Lateness & absence discussed.", "Be on time for shift start and back from breaks on time.", "Inform the TL in advance of any absence or delay.", "Follow the attendance policy; repeated lateness/absence will be followed up."], "cl": [["Retention offers accepted", 4.61, 1], ["Understanding Bill", 4.68, 1], ["Slow Speed", 4.51, 1], ["Follow up TT", 4.93, 1], ["Slow Speed", 3.63, 1], ["Website/ No Access", 0.0, 0], ["Area Down/Outage/Cable Cut", 2.67, 1], ["Awasr channels/Awasr App", 4.55, 1]]}, "Safa Al Farsi": {"calls": 8, "qa": 4.65, "fcr": 100, "s": ["Very clear calls (two 5/5 calls)", "Good verification and tone"], "i": ["Avoid minor interruptions", "Do the required checks on OBB issues; don't rely only on what the customer says", "Tell the customer to call back if there's no improvement within 24 hours", "Explain all payment methods", "Select the correct call reason (e.g. \"How to Pay\")", "Follow the new-order process: explain packages + WhatsApp"], "sc": [["Customer asked how to pay; only one method was explained and the wrong call reason was selected.", "\"You can pay through the Awasr app, ONIC, or an Awasr payment machine.\" Select call reason \"How to Pay\"."], ["New order: the customer was told the number would be forwarded to the team instead of being given the package details.", "\"These are the available packages... You can also contact our team on WhatsApp to complete your order.\""]], "x": [], "att": ["Lateness & absence discussed.", "Be on time for shift start and back from breaks on time.", "Inform the TL in advance of any absence or delay.", "Follow the attendance policy; repeated lateness/absence will be followed up."], "cl": [["Understanding Bill", 4.92, 1], ["Shift Location Info", 4.92, 1], ["New order", 3.65, 1], ["OBB Issue", 4.31, 1], ["Non-AWASR Device", 5.0, 1], ["shahid", 4.92, 1], ["Slow Speed", 4.96, 1], ["How to Pay", 4.49, 1]]}, "Waad Al Balushi": {"calls": 8, "qa": 4.98, "fcr": 100, "s": ["Excellent performance: 6 of 8 calls scored 5/5", "Clear explanations, good empathy and closing"], "i": ["Double-check information before giving it (one minor misunderstanding on a pending call)", "Keep the same level of empathy on every call"], "sc": [["Pending call: there was a small misunderstanding in the information given to the customer.", "Confirm the details on the system before answering, then summarize: \"Just to confirm, ...\" Keep up the excellent work; you're a great example for the team."]], "x": [], "att": ["Lateness & absence discussed.", "Be on time for shift start and back from breaks on time.", "Inform the TL in advance of any absence or delay.", "Follow the attendance policy; repeated lateness/absence will be followed up."], "cl": [["OBB Issue/Inside the House", 5.0, 1], ["Retention offers accepted", 5.0, 1], ["Follow up TT", 5.0, 1], ["Pending", 4.9, 1], ["Due amount info", 5.0, 1], ["Due amount info", 5.0, 1], ["Due amount info", 4.92, 1], ["Outage/Cable Cut", 5.0, 1]]}}, "fbm": "Oct", "sup": "b1bc831deff10f02e1b5e73384a6a68102b31eacfeed4ad5d1702f5a9c3e47b2"};
+const TEAMS=D.teams;D.agents=[];TEAMS.forEach((tm,ti)=>tm.agents.forEach(a=>{a.t=ti;D.agents.push(a)}));
+let team=0;
+const tn=ti=>lang==='ar'?TEAMS[ti].ar:TEAMS[ti].en;
+const app=document.getElementById('app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS=['Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const f2=n=>n==null?'–':(+n).toFixed(2);
+const N=s=>`<span class="num">${s}</span>`;
+function sha(m){const K=[],H=[];let p=2,n=0;const ip=x=>{for(let i=2;i*i<=x;i++)if(x%i==0)return 0;return 1};const fr=x=>(x-Math.floor(x))*4294967296|0;while(n<64){if(ip(p)){if(n<8)H[n]=fr(p**.5);K[n++]=fr(p**(1/3))}p++}
+const b=unescape(encodeURIComponent(m)),w=[];let l=b.length*8;for(let i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);w[l>>5]|=0x80<<(24-l%32);w[((l+64>>9)<<4)+15]=l;
+const r=(x,y)=>x>>>y|x<<(32-y);let h=H.slice();for(let j=0;j<w.length;j+=16){const W=[];let [a,bb,c,d,e,f,g,k]=h;for(let i=0;i<64;i++){W[i]=i<16?w[j+i]|0:(r(W[i-2],17)^r(W[i-2],19)^W[i-2]>>>10)+W[i-7]+(r(W[i-15],7)^r(W[i-15],18)^W[i-15]>>>3)+W[i-16]|0;
+const t1=k+(r(e,6)^r(e,11)^r(e,25))+(e&f^~e&g)+K[i]+W[i]|0,t2=(r(a,2)^r(a,13)^r(a,22))+(a&bb^a&c^bb&c)|0;k=g;g=f;f=e;e=d+t1|0;d=c;c=bb;bb=a;a=t1+t2|0}h=[a,bb,c,d,e,f,g,k].map((x,i)=>x+h[i]|0)}
+return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+let lang=store('qu-lang')||'en';team=+(store('qu-team')||0);if(!(team>=0&&team<TEAMS.length))team=0;
+
+const T={
+en:{dir:'ltr',other:'العربية',fbT:m=>`${m} QA feedback`,fbSub:'From your one-to-one quality review. Each scenario is from one of your own evaluated calls.',fbCalls:'Calls evaluated',fbQa:'Avg QA score',fbFcr:'FCR',fbStr:'Your strengths',fbImp:'Areas to improve',fbScn:'Scenarios from your calls',fbWas:'What happened',fbSay:'What to say / do',fbAlso:'Also remember',fbList:'Your evaluated calls',fbReason:'Call reason',fbScore:'Score',fbRes:'Resolved',yes:'Yes',no:'No',fbAtt:'Attendance',fbLang:'',title:'Be the Star',qod:'Word of the day',
+ intro:'Your personal scorecard: how you did, where you are strongest, and what to focus on next. Tap your name and enter the 4-digit code your team leader gave you.',
+ leaderBtn:'Team leader',code:'Your code',open:'Open my card',choose:'Choose your name first.',wrong:'That code does not match. Check with your team leader.',
+ starOf:m=>`Star of ${m}`,starSub:'Highest composite score across all teams.',mostImp:'Most improved',vsLast:'vs last month',nextYou:'Could it be you next month?',
+ card:m=>`${m} 2026 scorecard`,hi:n=>`Hi ${n}, here is your month`,teamOf:t=>`${t}`,perf:'Performance',comp:'Composite score',vs:m=>`vs ${m}`,
+ summary:(avg,bm,bv,p,t)=>`Team average: <b>${avg}</b>. Your best month: <b>${bm} (${bv})</b>. You passed or stretched in <b>${p} of ${t}</b> months.`,
+ trend:'Your composite score by month',you:'You',teamAvg:'Team average',same:'Same as last month',
+ keep:'Keep your level — and help others',focusT:n=>`Your focus for next month: ${n}`,
+ allFiveFail:'Every rating is at 5. Your overall performance result was still Fail, so ask your team leader which target (for example handling time or productivity) caused it.',
+ allFiveOk:'Every rating is at 5. Share what works for you with a teammate this month.',
+ focusP:(m,fv,sn,sv)=>`This was your lowest rating in ${m} (${fv}). Your strongest was ${sn} (${sv}) — keep doing what you do there.`,
+ failNote:' Your overall performance result was Fail; ask your team leader which target needs the most work.',
+ otherTips:'Tips for the other areas',checkT:'My best day checklist',checkSub:"Tick these at the end of today's shift. Saved on this phone only and resets each day.",
+ done:'All done — great shift!',prog:(n,t)=>`${n} of ${t} done today`,
+ hist:'Month by month',month:'Month',iqos:'iQOS',fcr:'FCR',sched:'Schedule',scale:'All ratings out of 5.',
+ close:'Close my card',ask:'Questions about your scores? Bring them to your next 1-to-1.',
+ lview:m=>`Team leader view · ${m} 2026`,lavg:'Team average',lnote:'Sorted by composite score. "Coach on" is each agent\'s lowest rating this month — a starting point for the next 1-to-1.',
+ agent:'Agent',change:'Change',coachOn:'Coach on',allAt5:'All at 5',starT:'Star of the month',star:'Star',closeL:'Close',
+ months:{Mar:'March',Apr:'April',May:'May',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'},
+ short:{Mar:'Mar',Apr:'Apr',May:'May',Jun:'Jun',Jul:'Jul',Aug:'Aug',Sep:'Sep',Oct:'Oct',Nov:'Nov',Dec:'Dec'},
+ p:{Pass:'Pass',Fail:'Fail',Stretch:'Stretch','Started end of Mar':'Started end of Mar','—':'—'},
+ metrics:{q:'Call quality (iQOS)',f:'First call resolution (FCR)',s:'Schedule adherence'},
+ tips:{q:['Open every call with the full greeting and verify the customer before anything else.','Listen to the whole problem before answering; repeat it back in one sentence so the customer knows you understood.','Show empathy out loud: "I understand how frustrating it is to lose internet at home."','Use the hold procedure every time: ask permission, give a time, thank them on return.','Close properly: summarise what you did, ask "Is there anything else?", use the standard closing.','Pick one of your own evaluated calls each week and listen back for one thing to improve.'],
+  f:['Finish the full troubleshooting flow before ending the call: ONT/router lights, cables, restart, speed and ping test.','Confirm with the customer that the issue is fixed while they are still on the line.','If it needs a ticket, explain the next step and the expected time so they do not need to call back.','Write clear notes in the system so the next agent never has to ask the same questions.','When unsure, ask your team leader or a senior during the call rather than guessing.'],
+  s:['Be logged in and ready a few minutes before your shift starts.','Take breaks and lunch at the scheduled time and return on time.','Use the correct aux/status code every time you are not available.','If you will be late or absent, tell your team leader as early as possible.','Set phone alarms for your break end times.']},
+ daily:['I was logged in and ready before my shift started','I verified the customer and used the full greeting on every call','I finished troubleshooting and confirmed the fix before closing','I wrote clear notes on every ticket','I came back from every break on time','I listened back to or reflected on one call to get better']},
+ar:{dir:'rtl',other:'English',fbT:m=>`ملاحظات تقييم الجودة — ${m}`,fbSub:'من اجتماع تقييم الجودة الفردي. كل سيناريو مأخوذ من إحدى مكالماتك المقيّمة.',fbCalls:'المكالمات المقيّمة',fbQa:'متوسط الجودة',fbFcr:'الحل من أول اتصال',fbStr:'نقاط قوتك',fbImp:'جوانب للتحسين',fbScn:'سيناريوهات من مكالماتك',fbWas:'ما حدث',fbSay:'ماذا تقول / تفعل',fbAlso:'تذكّر أيضاً',fbList:'مكالماتك المقيّمة',fbReason:'سبب الاتصال',fbScore:'التقييم',fbRes:'حُلّت',yes:'نعم',no:'لا',fbAtt:'الحضور',fbLang:'الملاحظات مكتوبة بالإنجليزية كما وردت في تقييم الجودة.',title:'كن النجم',qod:'كلمة اليوم',
+ intro:'بطاقة أدائك الشخصية: كيف كان أداؤك، وأين تتميّز، وما الذي تركّز عليه في الشهر القادم. اضغط على اسمك وأدخل الرمز المكوّن من 4 أرقام الذي أعطاك إياه قائد الفريق.',
+ leaderBtn:'قائد الفريق',code:'رمزك',open:'افتح بطاقتي',choose:'اختر اسمك أولاً.',wrong:'الرمز غير صحيح. تواصل مع قائد الفريق.',
+ starOf:m=>`نجم شهر ${m}`,starSub:'أعلى نتيجة إجمالية بين جميع الفرق.',mostImp:'الأكثر تحسّناً',vsLast:'مقارنة بالشهر الماضي',nextYou:'هل تكون أنت نجم الشهر القادم؟',
+ card:m=>`بطاقة أداء ${m} 2026`,hi:n=>`أهلاً ${n}، هذا ملخص شهرك`,perf:'الأداء',comp:'النتيجة الإجمالية',vs:m=>`مقارنة بـ${m}`,
+ summary:(avg,bm,bv,p,t)=>`متوسط الفريق: <b>${avg}</b>. أفضل شهر لك: <b>${bm} (${bv})</b>. نجحت أو تميّزت في <b>${p} من ${t}</b> أشهر.`,
+ trend:'نتيجتك الإجمالية شهراً بشهر',you:'أنت',teamAvg:'متوسط الفريق',same:'نفس الشهر الماضي',
+ keep:'حافظ على مستواك وساعد زملاءك',focusT:n=>`تركيزك للشهر القادم: ${n}`,
+ allFiveFail:'جميع تقييماتك 5 من 5، لكن نتيجة الأداء العام ما زالت "لم يتحقق"، لذلك اسأل قائد الفريق عن الهدف الذي سبّب ذلك (مثل مدة المكالمة أو الإنتاجية).',
+ allFiveOk:'جميع تقييماتك 5 من 5. شارك أسلوبك مع أحد زملائك هذا الشهر.',
+ focusP:(m,fv,sn,sv)=>`هذا أقل تقييم لك في ${m} (${fv}). وأقوى جانب لديك هو ${sn} (${sv}) — استمر على ما تفعله فيه.`,
+ failNote:' نتيجة الأداء العام كانت "لم يتحقق"؛ اسأل قائد الفريق عن الهدف الذي يحتاج أكثر عمل.',
+ otherTips:'نصائح للجوانب الأخرى',checkT:'قائمة يومي الأفضل',checkSub:'ضع علامة على هذه النقاط في نهاية مناوبتك اليوم. تُحفظ على هذا الهاتف فقط وتبدأ من جديد كل يوم.',
+ done:'أحسنت — مناوبة رائعة!',prog:(n,t)=>`أنجزت ${n} من ${t} اليوم`,
+ hist:'شهراً بشهر',month:'الشهر',iqos:'الجودة iQOS',fcr:'FCR',sched:'الالتزام',scale:'جميع التقييمات من 5.',
+ close:'أغلق بطاقتي',ask:'عندك سؤال عن نتائجك؟ ناقشه في اجتماعك الفردي القادم.',
+ lview:m=>`عرض قائد الفريق · ${m} 2026`,lavg:'متوسط الفريق',lnote:'مرتّبة حسب النتيجة الإجمالية. "التدريب على" هو أقل تقييم لكل موظف هذا الشهر — نقطة بداية للاجتماع الفردي القادم.',
+ agent:'الموظف',change:'التغيّر',coachOn:'التدريب على',allAt5:'الكل 5',starT:'نجم الشهر',star:'النجم',closeL:'إغلاق',
+ months:{Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'},
+ short:{Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'},
+ p:{Pass:'ناجح',Fail:'لم يتحقق',Stretch:'متميّز','Started end of Mar':'بدأ نهاية مارس','—':'—'},
+ metrics:{q:'جودة المكالمة (iQOS)',f:'حل المشكلة من أول اتصال (FCR)',s:'الالتزام بالجدول'},
+ tips:{q:['ابدأ كل مكالمة بالترحيب الكامل وتحقّق من هوية العميل قبل أي شيء.','استمع للمشكلة كاملة قبل الرد، ثم أعِدها بجملة واحدة ليعرف العميل أنك فهمته.','أظهر التعاطف بصوت واضح: "أتفهّم تماماً مدى الإزعاج عند انقطاع الإنترنت في البيت."','اتبع إجراء الانتظار دائماً: استأذن، حدّد الوقت، واشكر العميل عند العودة.','أنهِ المكالمة بشكل صحيح: لخّص ما قمت به، واسأل "هل هناك شيء آخر أساعدك فيه؟"، واستخدم الختام المعتمد.','اختر كل أسبوع مكالمة من مكالماتك المقيّمة واستمع لها لتجد نقطة واحدة تحسّنها.'],
+  f:['أكمل خطوات حل المشكلة كاملة قبل إنهاء المكالمة: أضواء الـONT والراوتر، الكابلات، إعادة التشغيل، اختبار السرعة والـping.','تأكّد مع العميل أن المشكلة حُلّت وهو ما زال على الخط.','إذا احتاجت المشكلة إلى تذكرة، اشرح الخطوة التالية والوقت المتوقع حتى لا يضطر للاتصال مرة أخرى.','اكتب ملاحظات واضحة في النظام حتى لا يضطر الموظف التالي لإعادة نفس الأسئلة.','إذا لم تكن متأكداً، اسأل قائد الفريق أو زميلاً أقدم أثناء المكالمة بدلاً من التخمين.'],
+  s:['سجّل دخولك وكن جاهزاً قبل بداية مناوبتك ببضع دقائق.','خذ الاستراحات ووقت الغداء في موعدها وعُد في الوقت المحدد.','استخدم رمز الحالة (aux) الصحيح في كل مرة تكون فيها غير متاح.','إذا كنت ستتأخر أو تغيب، أبلغ قائد الفريق في أقرب وقت ممكن.','اضبط منبهاً على هاتفك لنهاية كل استراحة.']},
+ daily:['سجّلت دخولي وكنت جاهزاً قبل بداية مناوبتي','تحقّقت من هوية العميل واستخدمت الترحيب الكامل في كل مكالمة','أكملت حل المشكلة وتأكّدت من الإصلاح قبل إنهاء المكالمة','كتبت ملاحظات واضحة في كل تذكرة','عدت من كل استراحة في الوقت المحدد','استمعت لمكالمة واحدة أو فكّرت فيها لأتحسّن']}
+};
+const WORDS={en:['You can do it','Every call counts','Better than yesterday','Keep going','Small steps, big results','Proud of you','Believe in yourself','Teamwork wins','Your smile is heard','Own the day','Never give up','Be the star','Progress, not perfection','One call at a time','You make the difference','Stronger together'],
+ar:['أنت قادر','كل مكالمة تصنع فرقاً','أفضل من أمس','استمر','خطوات صغيرة، نتائج كبيرة','فخورون بك','ثق بنفسك','معاً ننجح','ابتسامتك تُسمع','اصنع يومك','لا تستسلم','كن النجم','التقدّم أهم من الكمال','مكالمة بعد مكالمة','أنت تصنع الفرق','معاً أقوى']};
+const QUOTES={en:['Every customer you help today goes home connected because of you.','You do not have to be perfect — just a little better than yesterday.','A calm voice and a clear answer can turn any call around.','The star of the month is someone who kept going on the hard days.','Your effort today is next month\'s result.','Great teams are built one good call at a time.','Mistakes are lessons. Learn, smile, and take the next call.','Be proud of the problems you solved today.'],
+ar:['كل عميل تساعده اليوم يعود إلى بيته متصلاً بفضلك.','لا يجب أن تكون مثالياً — يكفي أن تكون أفضل قليلاً من أمس.','صوت هادئ وإجابة واضحة يمكن أن يغيّرا أي مكالمة.','نجم الشهر هو من استمر في الأيام الصعبة.','جهدك اليوم هو نتيجتك في الشهر القادم.','الفرق العظيمة تُبنى مكالمةً بعد مكالمة.','الأخطاء دروس. تعلّم، ابتسم، واستقبل المكالمة التالية.','افتخر بالمشكلات التي حللتها اليوم.']};
+
+const X={en:{lv:['Warming up','Rising','Shining','Golden star'],lvT:'Your level',hexT:'Your months in the hive',streak:n=>n>1?`🔥 ${n} months in a row at Pass or better`:n===1?'Pass this month — start a streak!':'Next month is a fresh start',kP:'Pass',kS:'Stretch',kF:'Fail',of5:'out of 5'},
+ar:{lv:['في البداية','صاعد','متألّق','نجم ذهبي'],lvT:'مستواك',hexT:'أشهرك في خلية النحل',streak:n=>n>1?`🔥 ${n} أشهر متتالية بنتيجة ناجح أو أفضل`:n===1?'ناجح هذا الشهر — ابدأ سلسلة نجاحك!':'الشهر القادم بداية جديدة',kP:'ناجح',kS:'متميّز',kF:'لم يتحقق',of5:'من 5'}};
+const lvl=c=>c>=4.9?3:c>=4.6?2:c>=4.0?1:0;
+function ringSVG(c){const R=70,C=2*Math.PI*R,f=Math.max(0,Math.min(1,c/5));let rays='';for(let i=0;i<32;i++){const a=i/32*Math.PI*2,l=i%2?6:12,r1=86,r2=r1+l;rays+=`<line x1="${100+r1*Math.cos(a)}" y1="${100+r1*Math.sin(a)}" x2="${100+r2*Math.cos(a)}" y2="${100+r2*Math.sin(a)}" stroke="#1b2433" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/>`}
+ return `<svg viewBox="0 0 200 200" aria-hidden="true"><g class="spin">${rays}</g><circle cx="100" cy="100" r="${R}" fill="rgba(255,255,255,.35)" stroke="rgba(27,36,51,.12)" stroke-width="14"/><circle cx="100" cy="100" r="${R}" fill="none" stroke="#1b2433" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 100 100)"/></svg>`}
+function sunSVG(){let r='';for(let i=0;i<12;i++){const a=i/12*Math.PI*2;r+=`<line x1="${32+20*Math.cos(a)}" y1="${32+20*Math.sin(a)}" x2="${32+29*Math.cos(a)}" y2="${32+29*Math.sin(a)}" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>`}return `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><g class="spin">${r}</g><circle cx="32" cy="32" r="14" fill="#ff8a1f"/></svg>`}
+const dayN=Math.floor(Date.now()/864e5);
+function wall(){const w=WORDS[lang],sz=[22,34,48,28,60,26,40];let h='';for(let i=0;i<90;i++)h+=`<span style="font-size:${sz[i%sz.length]}px">${w[(i*7)%w.length]}</span>`;document.getElementById('wall').innerHTML=h}
+function quoteHTML(){const q=QUOTES[lang];return `<div class="quote"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="#e8b94a" stroke-width="1.6"/></svg><div><div class="qs">${L.qod}</div><div class="q">${q[dayN%q.length]}</div></div></div>`}
+let L=T[lang];
+const pl=p=>L.p[p]!==undefined?L.p[p]:p;
+const mn=m=>L.months[m];
+
+const avg={},star={},imp={};
+MONTHS.forEach(m=>{const v=D.agents.map(a=>({n:a.n,r:a.r.find(x=>x.m===m)})).filter(x=>x.r);if(!v.length)return;
+ avg[m]=v.reduce((s,x)=>s+x.r.c,0)/v.length;const best=Math.max.apply(null,v.map(x=>x.r.c));star[m]=v.filter(x=>x.r.c===best).map(x=>x.n);
+ const pm=MONTHS.slice(0,MONTHS.indexOf(m)).filter(x=>avg[x]).pop();const g=D.agents.map(a=>{const c=a.r.find(x=>x.m===m),pr=a.r.find(x=>x.m===pm);return c&&pr?{n:a.n,d:c.c-pr.c}:null}).filter(Boolean);
+ if(g.length){const top=Math.max.apply(null,g.map(x=>x.d));if(top>0)imp[m]={n:g.filter(x=>x.d===top).map(x=>x.n),d:top}}});
+const lastM=MONTHS.filter(m=>avg[m]).pop();
+const AVG=TEAMS.map(tm=>{const o={};MONTHS.forEach(m=>{const v=tm.agents.map(a=>a.r.find(x=>x.m===m)).filter(Boolean);if(v.length)o[m]=v.reduce((s,x)=>s+x.c,0)/v.length});return o});
+function teamStar(ti,m){const v=TEAMS[ti].agents.map(a=>({n:a.n,r:a.r.find(x=>x.m===m)})).filter(x=>x.r);if(!v.length)return [];const b=Math.max.apply(null,v.map(x=>x.r.c));return v.filter(x=>x.r.c===b).map(x=>x.n)}
+const KEYS=['q','f','s'];
+let today=new Date().toISOString().slice(0,10),view=['gate',null];
+
+function setLang(l){lang=l;L=T[l];wall();store('qu-lang',l);document.documentElement.lang=l;document.documentElement.dir=L.dir;render()}
+function render(){const v=view[0];if(v==='gate')gate(view[1]);else if(v==='card')card(view[1]);else if(v==='sup')supervisor();else leader(view[1])}
+const langBtn=()=>`<div class="lang"><button id="lg" aria-label="Language / اللغة">${L.other}</button></div>`;
+function bindLang(){document.getElementById('lg').onclick=()=>setLang(lang==='ar'?'en':'ar')}
+
+function starHTML(){const m=lastM;return `<div class="star"><svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#e8b94a"/></svg><div><div class="small">${L.starOf(mn(m))}</div><div class="sv"><bdi>${esc(star[m].join(' & '))}</bdi></div><div class="small">${star[m].map(n=>tn(D.agents.find(a=>a.n===n).t)).filter((x,i,s)=>s.indexOf(x)===i).join(' · ')}</div><div class="small">${L.starSub}</div></div>${imp[m]?`<div class="imp"><div class="small">${L.mostImp}</div><div class="sv"><bdi>${esc(imp[m].n.join(' & '))}</bdi></div><div class="small">${N('+'+imp[m].d.toFixed(2))} ${L.vsLast} · ${imp[m].n.map(n=>tn(D.agents.find(a=>a.n===n).t)).filter((x,i,s)=>s.indexOf(x)===i).join(' · ')}</div></div>`:''}</div><div class="small" style="margin-top:6px">${L.nextYou}</div>`}
+
+function gate(sel){view=['gate',sel];
+ app.innerHTML=`<section class="band">${langBtn()}<h1 class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffcf5c"/></svg>${L.title}</h1>${quoteHTML()}<p>${L.intro}</p>
+ ${starHTML()}
+ <div class="tabs" role="tablist">${TEAMS.map((tm,ti)=>`<button role="tab" aria-selected="${ti===team}" class="tab ${ti===team&&sel!=='S'?'on':''}" data-t="${ti}">${esc(tn(ti))}<span class="small"> · ${tm.agents.length}</span></button>`).join('')}<button class="tab sup ${sel==='S'?'on':''}" data-s="1">★ ${tt('Supervisor','المشرف')}</button></div>
+ <div class="names" role="list" ${sel==='S'?'hidden':''}>${D.agents.map((a,i)=>a.t!==team?'':`<button role="listitem" data-i="${i}" class="${sel===i?'on':''}"><span class="ini">${esc(a.n.split(' ').filter(w=>!/^(Al|El|Bani)$/i.test(w)).map(w=>w[0]).slice(0,2).join(''))}</span><span>${esc(a.n)}</span></button>`).join('')}<button class="lead ${sel==='L'?'on':''}" data-i="L">${L.leaderBtn}</button></div>
+ <form class="gate" id="f"><label for="pin" class="small">${L.code}</label><input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" ${sel==null?'disabled':''}><button class="go" ${sel==null?'disabled':''}>${L.open}</button></form>
+ <div class="err" id="err">${sel==null?`<span class="small">${L.choose}</span>`:''}</div></section>`;
+ bindLang();
+ app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.s){gate('S');document.getElementById('pin').focus();return}team=+b.dataset.t;store('qu-team',team);gate(null)});
+ app.querySelectorAll('.names button').forEach(b=>b.onclick=()=>{const i=b.dataset.i;gate(i==='L'?'L':+i);document.getElementById('pin').focus()});
+ document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=document.getElementById('pin').value.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-0x6F0).replace(/\D/g,''),h=sha(v);
+  if(sel==='L'&&h===TEAMS[team].lead)return leader(team);
+  if(sel==='S'){if(h===D.sup)return supervisor();document.getElementById('err').textContent=L.wrong;return}
+  if(sel!=='L'&&h===D.agents[sel].h)return card(sel);
+  document.getElementById('err').textContent=L.wrong};
+}
+
+function chart(a){const s=document.getElementById('ch');const draw=()=>{const W=s.clientWidth,H=s.clientHeight,p={l:34,r:14,t:14,b:28};
+ const TA=AVG[a.t],ms=MONTHS.filter(m=>TA[m]),x=i=>p.l+i*(W-p.l-p.r)/(ms.length-1),lo=3,hi=5,y=v=>p.t+(hi-v)/(hi-lo)*(H-p.t-p.b);
+ let g='';[3,3.5,4,4.5,5].forEach(v=>g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="#2a2f45"/><text x="${p.l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#9aa0b8">${v}</text>`);
+ ms.forEach((m,i)=>{if(W>460||i%2==0)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#9aa0b8">${L.short[m]}</text>`});
+ const tp=ms.map((m,i)=>`${x(i)},${y(TA[m])}`).join(' ');g+=`<polyline points="${tp}" fill="none" stroke="#6d7bb8" stroke-width="2" stroke-dasharray="5 5" class="dot"/>`;
+ const pts=ms.map((m,i)=>{const r=a.r.find(z=>z.m===m);return r?[x(i),y(Math.max(lo,r.c)),r.c]:null}).filter(Boolean);
+ g+=`<polyline points="${pts.map(q=>q[0]+','+q[1]).join(' ')}" fill="none" stroke="#e8b94a" stroke-width="3" stroke-linejoin="round" pathLength="1" class="ln"/>`;
+ pts.forEach(q=>g+=`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="#0b0d17" stroke="#e8b94a" stroke-width="3" class="dot"><title>${q[2]}</title></circle>`);
+ s.innerHTML=g};draw();if(window.ResizeObserver){const ro=new ResizeObserver(draw);ro.observe(s)}else window.addEventListener('resize',draw)}
+
+function fbHTML(n){const F=D.fb&&D.fb[n];if(!F)return '';const li=a=>a.map(t=>`<li>${esc(t)}</li>`).join('');
+ return `<div class="box fb"><h2>${L.fbT(mn(D.fbm))}</h2><p class="small">${L.fbSub}${L.fbLang?' '+L.fbLang:''}</p>
+ <div class="stats"><div class="stat"><span class="small">${L.fbCalls}</span><b>${F.calls}</b></div><div class="stat"><span class="small">${L.fbQa}</span><b>${f2(F.qa)}<span class="small"> / 5</span></b></div><div class="stat"><span class="small">${L.fbFcr}</span><b>${F.fcr}%</b></div></div>
+ <div class="two"><div><h3 style="font-size:16px;margin:0 0 8px;color:var(--good)">${L.fbStr}</h3><div class="en"><ul class="tips good">${li(F.s)}</ul></div></div>
+ <div><h3 style="font-size:16px;margin:0 0 8px;color:var(--warn)">${L.fbImp}</h3><div class="en"><ul class="tips work">${li(F.i)}</ul></div></div></div>
+ <h3 style="font-size:18px;margin:22px 0 10px">${L.fbScn}</h3>
+ ${F.sc.map((x,k)=>`<div class="scn"><div class="was"><div class="n">${k+1}</div><div class="lb">${L.fbWas}</div><p class="en">${esc(x[0])}</p></div><div class="say"><div class="lb">${L.fbSay}</div><p class="en">${esc(x[1])}</p></div></div>`).join('')}
+ ${F.x.length?`<div class="small" style="margin:4px 0 6px">${L.fbAlso}</div><div class="en"><ul class="tips">${li(F.x)}</ul></div>`:''}
+ <h3 style="font-size:16px;margin:22px 0 6px">${L.fbList}</h3><div class="scroll"><table class="calls"><thead><tr><th>${L.fbReason}</th><th>${L.fbScore}</th><th>${L.fbRes}</th></tr></thead><tbody>
+ ${F.cl.map(c=>`<tr><td><span class="en">${esc(c[0])}</span></td><td class="${c[1]>=4.5?'up':c[1]<4?'down':''}"><b>${f2(c[1])}</b></td><td>${c[2]?L.yes:L.no}</td></tr>`).join('')}</tbody></table></div>
+ <h3 style="font-size:16px;margin:22px 0 6px">${L.fbAtt}</h3><div class="en"><ul class="tips">${li(F.att)}</ul></div></div>`}
+
+function card(i){view=['card',i];const a=D.agents[i],r=a.r,Lr=r[r.length-1],P=r[r.length-2],first=/^(Al|El)$/i.test(a.n.split(' ')[0])?a.n.split(' ').slice(0,2).join(' '):a.n.split(' ')[0];
+ const d=P?Lr.c-P.c:0,best=r.reduce((b,x)=>x.c>b.c?x:b,r[0]);
+ const sorted=KEYS.map(k=>({k:k,name:L.metrics[k],tips:L.tips[k],v:Lr[k]})).sort((x,y)=>x.v-y.v);
+ const focus=sorted[0],strong=sorted[sorted.length-1],allFive=sorted.every(m=>m.v>=5);
+ let streakN=0;for(let j=r.length-1;j>=0&&(r[j].p==='Pass'||r[j].p==='Stretch');j--)streakN++;
+ const passes=r.filter(x=>x.p==='Pass'||x.p==='Stretch').length;
+ const status=Lr.p.split(' ')[0],fail=Lr.p==='Fail';
+ const ck=store('daily-'+a.n+'-'+today)||[];
+ const delta=(dd)=>dd===0?L.same:`${dd>0?'▲':'▼'} ${N(Math.abs(dd).toFixed(2))} ${L.vsLast}`;
+ const mainTips=allFive?L.tips.q.slice(0,3):focus.tips;
+ const others=KEYS.filter(k=>allFive?k!=='q':k!==focus.k);
+ app.innerHTML=`<section class="band">${langBtn()}
+ <div class="top"><div><div class="small">${L.card(mn(Lr.m))} · ${esc(tn(a.t))}</div><h1>${L.hi("<bdi>"+esc(first)+"</bdi>")}</h1></div>
+ <div><span class="chip ${esc(status)}">${L.perf}: ${esc(pl(Lr.p))}</span></div></div>${quoteHTML()}
+ <div class="hero"><div class="box"><div class="small">${L.comp}</div><div class="big">${f2(Lr.c)}</div>
+  <div>${P?`<span class="delta ${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${N(Math.abs(d).toFixed(2))}</span> <span class="small">${L.vs(mn(P.m))}</span>`:''}</div>
+  <p style="margin-top:12px">${L.summary(N(f2(AVG[a.t][Lr.m])),mn(best.m),N(f2(best.c)),passes,r.length)}</p></div>
+  <div class="box"><div class="small">${L.trend}</div><div class="fig"><svg id="ch" role="img" aria-label="${L.trend}"></svg></div>
+  <div class="legend"><span><i></i>${L.you}</span><span><i class="t"></i>${L.teamAvg}</span></div></div></div>
+ <div class="meters">${KEYS.map(k=>{const v=Lr[k],pv=P?P[k]:null,dd=pv==null?null:v-pv;return `<div class="box meter"><div class="small">${L.metrics[k]}</div><div class="val">${N(f2(v)+'<span class="small"> / 5</span>')}</div><div class="bar"><b style="width:${v/5*100}%"></b></div>${dd==null?'':`<span class="small">${delta(dd)}</span>`}</div>`}).join('')}</div>
+ <div class="cols"><div class="box"><h2>${allFive?L.keep:L.focusT(focus.name)}</h2>
+  <p>${allFive?(fail?L.allFiveFail:L.allFiveOk):L.focusP(mn(Lr.m),N(f2(focus.v)),strong.name,N(f2(strong.v)))+(fail?L.failNote:'')}</p>
+  <ul class="tips">${mainTips.map(t=>`<li>${t}</li>`).join('')}</ul>
+  <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--rose)">${L.otherTips}</summary>${others.map(k=>`<h3 style="font-size:16px;margin:14px 0 6px">${L.metrics[k]}</h3><ul class="tips">${L.tips[k].map(t=>`<li>${t}</li>`).join('')}</ul>`).join('')}</details></div>
+  <div class="box check"><h2>${L.checkT}</h2><div class="small" style="margin-bottom:6px">${L.checkSub}</div>
+  ${L.daily.map((t,j)=>`<label class="${ck[j]?'done':''}"><input type="checkbox" data-j="${j}" ${ck[j]?'checked':''}>${t}</label>`).join('')}
+  <div style="margin-top:12px"><span class="prog" id="pg"></span></div></div></div>
+ ${fbHTML(a.n)}
+ <div class="box" style="margin-top:20px"><h2>${L.hist}</h2><div class="scroll"><table><thead><tr><th>${L.month}</th><th>${L.perf}</th><th>${L.iqos}</th><th>${L.fcr}</th><th>${L.sched}</th><th>${L.comp}</th></tr></thead><tbody>
+ ${r.slice().reverse().map(x=>`<tr><td>${mn(x.m)}</td><td>${esc(pl(x.p))}</td><td>${f2(x.q)}</td><td>${f2(x.f)}</td><td>${f2(x.s)}</td><td><b>${f2(x.c)}</b></td></tr>`).join('')}</tbody></table></div>
+ <div class="small" style="margin-top:8px">${L.scale}</div></div>
+ ${starHTML()}
+ <div class="foot"><button id="out">${L.close}</button><span class="small">${L.ask}</span></div></section>`;
+ bindLang();chart(a);
+ const pg=()=>{const n=ck.filter(Boolean).length;document.getElementById('pg').textContent=n===L.daily.length?L.done:L.prog(n,L.daily.length)};pg();
+ app.querySelectorAll('.check input').forEach(c=>c.onchange=()=>{ck[c.dataset.j]=c.checked;c.parentElement.classList.toggle('done',c.checked);store('daily-'+a.n+'-'+today,ck);pg()});
+ document.getElementById('out').onclick=()=>gate(null);window.scrollTo(0,0);
+}
+
+function leader(ti){view=['leader',ti];const TM=TEAMS[ti],TA=AVG[ti];const rows=TM.agents.map(a=>{const Lr=a.r[a.r.length-1],P=a.r[a.r.length-2];const low=KEYS.map(k=>({n:L.metrics[k],v:Lr[k]})).sort((x,y)=>x.v-y.v)[0];return {n:a.n,Lr:Lr,d:P?Lr.c-P.c:null,low:low}}).sort((x,y)=>y.Lr.c-x.Lr.c);
+ app.innerHTML=`<section class="band">${langBtn()}<div class="small">${L.lview(mn(lastM))} · ${esc(tn(ti))}</div><h1>${L.lavg} ${N(f2(TA[lastM]))}</h1>
+ <p>${L.lnote}</p>
+ <div class="box scroll"><table><thead><tr><th>${L.agent}</th><th>${L.perf}</th><th>${L.comp}</th><th>${L.change}</th><th>${L.coachOn}</th></tr></thead><tbody>
+ ${rows.map(x=>`<tr><td>${esc(x.n)}</td><td><span class="chip ${esc(x.Lr.p.split(' ')[0])}">${esc(pl(x.Lr.p))}</span></td><td><b>${f2(x.Lr.c)}</b></td><td class="${x.d>=0?'up':'down'}">${x.d==null?'–':(x.d>=0?'▲ ':'▼ ')+N(Math.abs(x.d).toFixed(2))}</td><td>${x.low.v>=5?L.allAt5:esc(x.low.n)+' ('+N(f2(x.low.v))+')'}</td></tr>`).join('')}</tbody></table></div>
+ <div class="box" style="margin-top:20px"><h2>${L.starT}</h2><div class="scroll"><table><thead><tr><th>${L.month}</th><th>${L.star}</th><th>${L.lavg}</th></tr></thead><tbody>${MONTHS.filter(m=>TA[m]).reverse().map(m=>`<tr><td>${mn(m)}</td><td>${esc(teamStar(ti,m).join(' & '))}</td><td>${f2(TA[m])}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="box" style="margin-top:20px"><h2>${lang==='ar'?'مقارنة الفرق':'Teams compared'}</h2><div class="scroll"><table><thead><tr><th>${lang==='ar'?'الفريق':'Team'}</th>${MONTHS.filter(m=>avg[m]).slice(-4).map(m=>`<th>${L.short[m]}</th>`).join('')}</tr></thead><tbody>${TEAMS.map((x,j)=>`<tr${j===ti?' style="font-weight:600"':''}><td>${esc(tn(j))}</td>${MONTHS.filter(m=>avg[m]).slice(-4).map(m=>`<td>${f2(AVG[j][m])}</td>`).join('')}</tr>`).join('')}<tr><td class="small">${lang==='ar'?'جميع الفرق':'All teams'}</td>${MONTHS.filter(m=>avg[m]).slice(-4).map(m=>`<td class="small">${f2(avg[m])}</td>`).join('')}</tr></tbody></table></div><div class="small" style="margin-top:8px">${lang==='ar'?'متوسط النتيجة الإجمالية لآخر 4 أشهر.':'Average composite score, last 4 months.'}</div></div>
+ <div class="foot"><button id="out">${L.closeL}</button></div></section>`;
+ bindLang();document.getElementById('out').onclick=()=>gate(null);
+}
+
+const tt=(e,a)=>lang==='ar'?a:e;
+const TC=['#f0c75e','#8ee0b5','#c9a2ff'];
+function heatC(c){return c>=4.95?['#7cc7ff','#0f1a26']:c>=4.8?['#1f5a3e','#d8ffe9']:c>=4.5?['#2c4638','#cfeedd']:c>=4.0?['#2a2f45','#d6d9e6']:['#5a2e22','#ffd6bf']}
+function supChart(){const s=document.getElementById('sch');if(!s)return;const draw=()=>{const W=s.clientWidth,H=s.clientHeight,p={l:34,r:14,t:14,b:28};
+ const ms=MONTHS.filter(m=>avg[m]),x=i=>p.l+i*(W-p.l-p.r)/(ms.length-1),lo=3.5,hi=5,y=v=>p.t+(hi-Math.max(lo,v))/(hi-lo)*(H-p.t-p.b);
+ let g='';[3.5,4,4.5,5].forEach(v=>g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="#2a2f45"/><text x="${p.l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#9aa0b8">${v}</text>`);
+ ms.forEach((m,i)=>{if(W>460||i%2==0)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#9aa0b8">${L.short[m]}</text>`});
+ g+=`<polyline points="${ms.map((m,i)=>x(i)+','+y(avg[m])).join(' ')}" fill="none" stroke="#9aa0b8" stroke-width="2" stroke-dasharray="5 5" class="dot"/>`;
+ TEAMS.forEach((tm,ti)=>{const pts=ms.map((m,i)=>AVG[ti][m]!=null?[x(i),y(AVG[ti][m]),AVG[ti][m]]:null).filter(Boolean);
+  g+=`<polyline points="${pts.map(q=>q[0]+','+q[1]).join(' ')}" fill="none" stroke="${TC[ti]}" stroke-width="3" stroke-linejoin="round" pathLength="1" class="ln" style="animation-delay:${ti*.25}s"/>`;
+  pts.forEach(q=>g+=`<circle cx="${q[0]}" cy="${q[1]}" r="4.5" fill="#0b0d17" stroke="${TC[ti]}" stroke-width="2.5" class="dot"><title>${esc(tn(ti))}: ${q[2].toFixed(2)}</title></circle>`)});
+ s.innerHTML=g};draw();if(window.ResizeObserver)new ResizeObserver(draw).observe(s)}
+function supervisor(){view=['sup'];const m=lastM,pm=MONTHS[MONTHS.indexOf(m)-1];
+ const cur=D.agents.map(a=>({a,r:a.r.find(x=>x.m===m),pr:a.r.find(x=>x.m===pm)})).filter(x=>x.r);
+ const ok=x=>x.r.p==='Pass'||x.r.p==='Stretch';
+ const passN=cur.filter(ok).length,stN=cur.filter(x=>x.r.p==='Stretch').length,dC=avg[pm]!=null?avg[m]-avg[pm]:0;
+ const teams=TEAMS.map((tm,ti)=>{const c=cur.filter(x=>x.a.t===ti);return {ti,avg:AVG[ti][m],d:AVG[ti][pm]!=null?AVG[ti][m]-AVG[ti][pm]:null,pass:c.filter(ok).length,n:c.length,star:teamStar(ti,m),
+   q:c.reduce((s,x)=>s+x.r.q,0)/c.length,f:c.reduce((s,x)=>s+x.r.f,0)/c.length,sc:c.reduce((s,x)=>s+x.r.s,0)/c.length}}).sort((a,b)=>b.avg-a.avg);
+ const top=cur.slice().sort((a,b)=>b.r.c-a.r.c).slice(0,5);
+ const risers=cur.filter(x=>x.pr).map(x=>({...x,d:x.r.c-x.pr.c})).sort((a,b)=>b.d-a.d).slice(0,3);
+ const support=cur.slice().sort((a,b)=>a.r.c-b.r.c).slice(0,5).map(x=>({...x,low:KEYS.map(k=>({k,v:x.r[k]})).sort((p,q)=>p.v-q.v)[0]}));
+ const kpi=(lab,val,sub)=>`<div class="box kpi"><div class="small">${lab}</div><div class="kv">${val}</div>${sub?`<div class="small">${sub}</div>`:''}</div>`;
+ const medal=['🥇','🥈','🥉'];
+ const hm=MONTHS.filter(x=>avg[x]);
+ app.innerHTML=`<section class="band supv">${langBtn()}
+ <div class="small">${tt('Supervisor view','عرض المشرف')} · ${mn(m)} 2026</div>
+ <h1 class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#7cc7ff"/></svg>${tt('The whole floor','الصورة الكاملة للمركز')}</h1>
+ <p>${tt(`${D.agents.length} agents across ${TEAMS.length} teams. Everything below is for ${mn(m)} unless it says otherwise.`,`${D.agents.length} موظفاً في ${TEAMS.length} فرق. كل ما يلي لشهر ${mn(m)} ما لم يُذكر غير ذلك.`)}</p>
+ <div class="kpis">
+  ${kpi(tt('Center average','متوسط المركز'),N(f2(avg[m])),`<span class="${dC>=0?'up':'down'}">${dC>=0?'▲':'▼'} ${N(Math.abs(dC).toFixed(2))}</span> ${L.vs(mn(pm))}`)}
+  ${kpi(tt('Passed or stretched','ناجح أو متميّز'),N(passN+' / '+cur.length),N(Math.round(passN/cur.length*100)+'%'))}
+  ${kpi(tt('Stretch performers','المتميّزون'),N(stN),tt('agents above target','فوق الهدف'))}
+  ${kpi(tt('Top team','الفريق الأول'),esc(tn(teams[0].ti)),N(f2(teams[0].avg)))}
+ </div>
+ <h2 style="margin-top:28px">${tt('Team race','سباق الفرق')}</h2>
+ <div class="race">${teams.map((t,k)=>`<div class="box rc" style="--tc:${TC[t.ti]}"><div class="rk">${medal[k]||''}</div><div class="rn">${esc(tn(t.ti))}</div>
+  <div class="kv">${N(f2(t.avg))}</div><div class="small">${t.d==null?'':`<span class="${t.d>=0?'up':'down'}">${t.d>=0?'▲':'▼'} ${N(Math.abs(t.d).toFixed(2))}</span> ${L.vs(mn(pm))}`}</div>
+  <div class="bar"><b style="width:${t.pass/t.n*100}%;background:var(--tc)"></b></div><div class="small">${tt('Pass rate','نسبة النجاح')} ${N(t.pass+'/'+t.n)}</div>
+  <div class="mini"><span>iQOS <b>${N(f2(t.q))}</b></span><span>FCR <b>${N(f2(t.f))}</b></span><span>${L.sched} <b>${N(f2(t.sc))}</b></span></div>
+  <div class="small" style="margin-top:8px">★ ${esc(t.star.join(' & '))}</div></div>`).join('')}</div>
+ <div class="box" style="margin-top:20px"><div class="small">${tt('Team averages by month','متوسط الفرق شهراً بشهر')}</div><div class="fig"><svg id="sch" role="img" aria-label="${tt('Team averages by month','متوسط الفرق شهراً بشهر')}"></svg></div>
+  <div class="legend">${TEAMS.map((x,ti)=>`<span><i style="background:${TC[ti]}"></i>${esc(tn(ti))}</span>`).join('')}<span><i class="t" style="border-color:#9aa0b8"></i>${tt('Center','المركز')}</span></div></div>
+ <div class="cols">
+  <div class="box"><h2>${tt('Top 5 on the floor','أفضل 5 في المركز')}</h2>
+   <div class="podium">${top.slice(0,3).map((x,k)=>`<div class="pd p${k+1}"><div class="pm">${medal[k]}</div><div class="pnm"><bdi>${esc(x.a.n)}</bdi></div><div class="small">${esc(tn(x.a.t))}</div><div class="pv">${N(f2(x.r.c))}</div></div>`).join('')}</div>
+   ${top.slice(3).map((x,k)=>`<div class="row"><span>${k+4}. <bdi>${esc(x.a.n)}</bdi> <span class="small">· ${esc(tn(x.a.t))}</span></span><b>${N(f2(x.r.c))}</b></div>`).join('')}
+   <h3 style="font-size:16px;margin:20px 0 6px">${tt('Biggest climbers','الأكثر تقدّماً')}</h3>
+   ${risers.map(x=>`<div class="row"><span><bdi>${esc(x.a.n)}</bdi> <span class="small">· ${esc(tn(x.a.t))}</span></span><b class="${x.d>=0?'up':'down'}">${x.d>=0?'▲':'▼'} ${N(Math.abs(x.d).toFixed(2))}</b></div>`).join('')}</div>
+  <div class="box"><h2>${tt('Who needs support','من يحتاج دعماً')}</h2><p class="small">${tt('Lowest composite this month, with the rating to coach on first.','أقل نتيجة إجمالية هذا الشهر، مع التقييم الذي يُبدأ به التدريب.')}</p>
+   ${support.map(x=>`<div class="row"><span><bdi>${esc(x.a.n)}</bdi><br><span class="small">${esc(tn(x.a.t))} · ${x.low.v>=5?L.allAt5:esc(L.metrics[x.low.k])+' ('+N(f2(x.low.v))+')'}</span></span><span><span class="chip ${esc(x.r.p.split(' ')[0])}">${esc(pl(x.r.p))}</span> <b>${N(f2(x.r.c))}</b></span></div>`).join('')}</div>
+ </div>
+ <div class="box" style="margin-top:20px"><h2>${tt('Heat map: every agent, every month','خريطة الأداء: كل موظف، كل شهر')}</h2>
+  <div class="scroll"><table class="heat"><thead><tr><th>${L.agent}</th>${hm.map(x=>`<th>${L.short[x]}</th>`).join('')}</tr></thead><tbody>
+  ${TEAMS.map((tm,ti)=>`<tr class="tg"><td colspan="${hm.length+1}" style="color:${TC[ti]}">${esc(tn(ti))} · ${N(f2(AVG[ti][m]))}</td></tr>`+tm.agents.map(a=>`<tr><td><bdi>${esc(a.n)}</bdi></td>${hm.map(x=>{const r=a.r.find(z=>z.m===x);if(!r)return '<td class="hc"></td>';const [bg,fg]=heatC(r.c);return `<td class="hc"><span style="background:${bg};color:${fg}" title="${esc(pl(r.p))}">${f2(r.c)}</span></td>`}).join('')}</tr>`).join('')).join('')}
+  </tbody></table></div>
+  <div class="hkey"><span><i style="background:#7cc7ff"></i>4.95+</span><span><i style="background:#1f5a3e"></i>4.80–4.94</span><span><i style="background:#2c4638"></i>4.50–4.79</span><span><i style="background:#2a2f45"></i>4.00–4.49</span><span><i style="background:#5a2e22"></i>${tt('under 4.00','أقل من 4.00')}</span></div></div>
+ <div class="foot"><button id="out">${L.closeL}</button><span class="small">${tt('Composite scores out of 5. Each team leader sees only their own team.','النتائج الإجمالية من 5. كل قائد فريق يرى فريقه فقط.')}</span></div></section>`;
+ bindLang();supChart();document.getElementById('out').onclick=()=>gate(null);window.scrollTo(0,0);
+}
+
+function tlHTML(){const m=lastM,pm=MONTHS[MONTHS.indexOf(m)-1],TL=[['Hussain','حسين'],['Hajer','هاجر'],['Noora','نورة']];
+ const rows=TEAMS.map((tm,ti)=>{const c=tm.agents.map(a=>a.r.find(x=>x.m===m)).filter(Boolean);return {ti,avg:AVG[ti][m],d:AVG[ti][pm]!=null?AVG[ti][m]-AVG[ti][pm]:null,pass:c.filter(r=>r.p==='Pass'||r.p==='Stretch').length,n:c.length}}).sort((a,b)=>b.avg-a.avg);
+ const medal=['🥇','🥈','🥉'];
+ return `<div class="small" style="margin-top:18px">${tt('Team leaders · '+mn(m)+' 2026 result','قادة الفرق · نتيجة '+mn(m)+' 2026')}</div><div class="tls">${rows.map((x,k)=>`<div class="tl" style="--tc:${TC[x.ti]}"><div class="tlm">${medal[k]}</div><div class="tlb"><div class="tln">${tt(TL[x.ti][0],TL[x.ti][1])}</div><div class="small">${esc(tn(x.ti))} · ${tt('Pass','نجاح')} ${N(x.pass+'/'+x.n)}</div></div><div class="tlr"><div class="tlv">${N(f2(x.avg))}</div>${x.d==null?'':`<div class="small ${x.d>=0?'up':'down'}">${x.d>=0?'▲':'▼'} ${N(Math.abs(x.d).toFixed(2))}</div>`}</div></div>`).join('')}</div>`}
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){const sp=document.getElementById('spark');if(!sp||RM)return;let h='';for(let i=0;i<18;i++){const sz=5+(i*7)%9;h+=`<i style="left:${(i*53)%100}%;width:${sz}px;height:${sz}px;animation-duration:${14+(i*5)%12}s;animation-delay:${-((i*2.3)%14)}s;background:${['#ffcf5c','#ffffff','#f3d78a'][i%3]}"></i>`}sp.innerHTML=h})();
+function countUp(){if(RM)return;app.querySelectorAll('.big,.kv,.pv,.meter .val').forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const m=n.nodeValue.match(/^(\s*)(\d+)\.(\d{2})(\s*)$/);if(!m)continue;const tgt=parseFloat(m[2]+'.'+m[3]),node=n,t0=performance.now(),dur=1000;
+ (function step(t){const k=Math.max(0,Math.min(1,(t-t0)/dur)),e=1-Math.pow(1-k,3);node.nodeValue=m[1]+(tgt*e).toFixed(2)+m[4];if(k<1)requestAnimationFrame(step)})(t0);break}})}
+function fx(){let i=0;app.querySelectorAll('.box,.star,.quote,.names button,.tabs').forEach(el=>{el.classList.add('fx');el.style.animationDelay=Math.min(i++*45,700)+'ms'});
+ app.querySelectorAll('.hc span').forEach((el,j)=>el.style.setProperty('--i',j%60));countUp()}
+new MutationObserver(()=>fx()).observe(app,{childList:true});
+document.documentElement.lang=lang;document.documentElement.dir=L.dir;
+try{wall();gate(null)}catch(e){window.onerror(e.message,'',0)}
+}
+</script>
+</body>
+</html>
