@@ -145,6 +145,8 @@ html[dir=rtl] .names button::after{inset:0 0 0 auto}
 @media(prefers-reduced-motion:no-preference){.nb .nbd{animation:ping 1.6s ease-in-out infinite}@keyframes ping{50%{box-shadow:0 0 0 9px rgba(255,77,109,0)}}}
 .mtc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 6px}.mtk{border:1px solid var(--line);border-top:3px solid var(--tc);border-radius:14px;padding:12px 14px;background:#10131f}.supv .mtg{border-top-color:#ff4d6d}
 @media(max-width:760px){.mtc{grid-template-columns:minmax(0,1fr)}}
+.rc[data-ti]{cursor:pointer;transition:transform .18s,box-shadow .18s}.rc[data-ti]:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.4),0 0 0 1px var(--tc)}.rc .open{margin-top:12px;font-size:13px;font-weight:600;color:var(--tc)}
+.backs{border-color:#6b1f2e!important;color:#ff8099}
 /* ===== motion ===== */
 .spark{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .spark i{position:absolute;bottom:-20px;width:8px;height:8px;background:#ffcf5c;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0}
@@ -280,7 +282,7 @@ const KEYS=['q','f','s'];
 let today=new Date().toISOString().slice(0,10),view=['gate',null];
 
 function setLang(l){lang=l;L=T[l];wall();store('qu-lang',l);document.documentElement.lang=l;document.documentElement.dir=L.dir;render()}
-function render(){const v=view[0];if(v==='gate')gate(view[1]);else if(v==='card')card(view[1]);else if(v==='sup')supervisor();else leader(view[1])}
+function render(){const v=view[0];if(v==='gate')gate(view[1]);else if(v==='card')card(view[1]);else if(v==='sup')supervisor();else leader(view[1],view[2])}
 const langBtn=()=>`<div class="lang"><button id="lg" aria-label="Language / اللغة">${L.other}</button></div>`;
 function bindLang(){document.getElementById('lg').onclick=()=>setLang(lang==='ar'?'en':'ar')}
 
@@ -375,18 +377,19 @@ function card(i){view=['card',i];const a=D.agents[i],r=a.r,Lr=r[r.length-1],P=r[
  const nb=document.getElementById('nb');if(nb)nb.onclick=()=>{const M=mtList(a.n);store('mt-seen-'+a.n,M[0].d);nb.remove();const el=document.getElementById('mtg');if(el)el.scrollIntoView({behavior:'smooth'})};
 }
 
-function leader(ti){view=['leader',ti];const TM=TEAMS[ti],TA=AVG[ti];const rows=TM.agents.map(a=>{const Lr=a.r[a.r.length-1],P=a.r[a.r.length-2];const low=KEYS.map(k=>({n:L.metrics[k],v:Lr[k]})).sort((x,y)=>x.v-y.v)[0];return {n:a.n,Lr:Lr,d:P?Lr.c-P.c:null,low:low}}).sort((x,y)=>y.Lr.c-x.Lr.c);
- app.innerHTML=`<section class="band">${langBtn()}<div class="small">${L.lview(mn(lastM))} · ${esc(tn(ti))}</div><h1>${L.lavg} ${N(f2(TA[lastM]))}</h1>
+function leader(ti,fromSup){view=['leader',ti,fromSup];const TM=TEAMS[ti],TA=AVG[ti];const rows=TM.agents.map(a=>{const Lr=a.r[a.r.length-1],P=a.r[a.r.length-2];const low=KEYS.map(k=>({n:L.metrics[k],v:Lr[k]})).sort((x,y)=>x.v-y.v)[0];return {n:a.n,Lr:Lr,d:P?Lr.c-P.c:null,low:low}}).sort((x,y)=>y.Lr.c-x.Lr.c);
+ app.innerHTML=`<section class="band">${langBtn()}${fromSup?`<button id="back2" class="backs" style="margin-bottom:14px">← ${tt('Back to Supervisor Dashboard','العودة إلى لوحة المشرف')}</button>`:''}<div class="small">${L.lview(mn(lastM))} · ${esc(tn(ti))}</div><h1>${L.lavg} ${N(f2(TA[lastM]))}</h1>
  <p>${L.lnote}</p>
  <div class="box scroll"><table><thead><tr><th>${L.agent}</th><th>${L.perf}</th><th>${L.comp}</th><th>${L.change}</th><th>${L.coachOn}</th><th>${L.mtLast}</th></tr></thead><tbody>
  ${rows.map(x=>`<tr><td>${esc(x.n)}</td><td><span class="chip ${esc(x.Lr.p.split(' ')[0])}">${esc(pl(x.Lr.p))}</span></td><td><b>${f2(x.Lr.c)}</b></td><td class="${x.d>=0?'up':'down'}">${x.d==null?'–':(x.d>=0?'▲ ':'▼ ')+N(Math.abs(x.d).toFixed(2))}</td><td>${x.low.v>=5?L.allAt5:esc(x.low.n)+' ('+N(f2(x.low.v))+')'}</td><td>${(()=>{const M=mtList(x.n);return M.length?esc(fmtD(M[0].d)):L.mtNone})()}</td></tr>`).join('')}</tbody></table></div>
  <div class="box" style="margin-top:20px"><h2>${L.starT}</h2><div class="scroll"><table><thead><tr><th>${L.month}</th><th>${L.star}</th><th>${L.lavg}</th></tr></thead><tbody>${MONTHS.filter(m=>TA[m]).reverse().map(m=>`<tr><td>${mn(m)}</td><td>${esc(teamStar(ti,m).join(' & '))}</td><td>${f2(TA[m])}</td></tr>`).join('')}</tbody></table></div></div>
  <div class="box" style="margin-top:20px"><h2>${lang==='ar'?'مقارنة الفرق':'Teams compared'}</h2><div class="scroll"><table><thead><tr><th>${lang==='ar'?'الفريق':'Team'}</th>${MONTHS.filter(m=>avg[m]).slice(-4).map(m=>`<th>${L.short[m]}</th>`).join('')}</tr></thead><tbody>${TEAMS.map((x,j)=>`<tr${j===ti?' style="font-weight:600"':''}><td>${esc(tn(j))}</td>${MONTHS.filter(m=>avg[m]).slice(-4).map(m=>`<td>${f2(AVG[j][m])}</td>`).join('')}</tr>`).join('')}<tr><td class="small">${lang==='ar'?'جميع الفرق':'All teams'}</td>${MONTHS.filter(m=>avg[m]).slice(-4).map(m=>`<td class="small">${f2(avg[m])}</td>`).join('')}</tr></tbody></table></div><div class="small" style="margin-top:8px">${lang==='ar'?'متوسط النتيجة الإجمالية لآخر 4 أشهر.':'Average composite score, last 4 months.'}</div></div>
- <div class="foot"><button id="out">${L.closeL}</button></div></section>`;
- bindLang();document.getElementById('out').onclick=()=>gate(null);
+ <div class="foot">${fromSup?`<button id="back" class="backs">← ${tt('Back to Supervisor Dashboard','العودة إلى لوحة المشرف')}</button>`:''}<button id="out">${L.closeL}</button></div></section>`;
+ bindLang();document.getElementById('out').onclick=()=>gate(null);['back','back2'].forEach(id=>{const bk=document.getElementById(id);if(bk)bk.onclick=()=>supervisor()});window.scrollTo(0,0);
 }
 
 const tt=(e,a)=>lang==='ar'?a:e;
+const TLN=[['Hussain','حسين'],['Hajer','هاجر'],['Noora','نورة']];
 const TC=['#f0c75e','#8ee0b5','#c9a2ff'];
 function heatC(c){return c>=4.95?['#eef1f8','#0b0d17']:c>=4.8?['#1f5a3e','#d8ffe9']:c>=4.5?['#2c4638','#cfeedd']:c>=4.0?['#2a2f45','#d6d9e6']:['#5a2e22','#ffd6bf']}
 function supChart(){const s=document.getElementById('sch');if(!s)return;const draw=()=>{const W=s.clientWidth,H=s.clientHeight,p={l:34,r:14,t:14,b:28};
@@ -421,11 +424,11 @@ function supervisor(){view=['sup'];const m=lastM,pm=MONTHS[MONTHS.indexOf(m)-1];
   ${kpi(tt('Top team','الفريق الأول'),esc(tn(teams[0].ti)),N(f2(teams[0].avg)))}
  </div>
  <h2 style="margin-top:28px">${tt('Team race','سباق الفرق')}</h2>
- <div class="race">${teams.map((t,k)=>`<div class="box rc" style="--tc:${TC[t.ti]}"><div class="rk">${medal[k]||''}</div><div class="rn">${esc(tn(t.ti))}</div>
+ <div class="race">${teams.map((t,k)=>`<div class="box rc" role="button" tabindex="0" data-ti="${t.ti}" style="--tc:${TC[t.ti]}"><div class="rk">${medal[k]||''}</div><div class="rn">${esc(tn(t.ti))}</div><div class="small">${tt('Team leader','قائد الفريق')}: <b style="color:var(--ink)">${esc(tt(TLN[t.ti][0],TLN[t.ti][1]))}</b></div>
   <div class="kv">${N(f2(t.avg))}</div><div class="small">${t.d==null?'':`<span class="${t.d>=0?'up':'down'}">${t.d>=0?'▲':'▼'} ${N(Math.abs(t.d).toFixed(2))}</span> ${L.vs(mn(pm))}`}</div>
   <div class="bar"><b style="width:${t.pass/t.n*100}%;background:var(--tc)"></b></div><div class="small">${tt('Pass rate','نسبة النجاح')} ${N(t.pass+'/'+t.n)}</div>
   <div class="mini"><span>iQOS <b>${N(f2(t.q))}</b></span><span>FCR <b>${N(f2(t.f))}</b></span><span>${L.sched} <b>${N(f2(t.sc))}</b></span></div>
-  <div class="small" style="margin-top:8px">★ ${esc(t.star.join(' & '))}</div></div>`).join('')}</div>
+  <div class="small" style="margin-top:8px">★ ${esc(t.star.join(' & '))}</div><div class="open">${tt('Open team view','افتح عرض الفريق')} →</div></div>`).join('')}</div>
  <div class="box" style="margin-top:20px"><div class="small">${tt('Team averages by month','متوسط الفرق شهراً بشهر')}</div><div class="fig"><svg id="sch" role="img" aria-label="${tt('Team averages by month','متوسط الفرق شهراً بشهر')}"></svg></div>
   <div class="legend">${TEAMS.map((x,ti)=>`<span><i style="background:${TC[ti]}"></i>${esc(tn(ti))}</span>`).join('')}<span><i class="t" style="border-color:#9aa0b8"></i>${tt('Center','المركز')}</span></div></div>
  <div class="cols">
@@ -437,12 +440,6 @@ function supervisor(){view=['sup'];const m=lastM,pm=MONTHS[MONTHS.indexOf(m)-1];
   <div class="box"><h2>${tt('Who needs support','من يحتاج دعماً')}</h2><p class="small">${tt('Lowest composite this month, with the rating to coach on first.','أقل نتيجة إجمالية هذا الشهر، مع التقييم الذي يُبدأ به التدريب.')}</p>
    ${support.map(x=>`<div class="row"><span><bdi>${esc(x.a.n)}</bdi><br><span class="small">${esc(tn(x.a.t))} · ${x.low.v>=5?L.allAt5:esc(L.metrics[x.low.k])+' ('+N(f2(x.low.v))+')'}</span></span><span><span class="chip ${esc(x.r.p.split(' ')[0])}">${esc(pl(x.r.p))}</span> <b>${N(f2(x.r.c))}</b></span></div>`).join('')}</div>
  </div>
- <div class="box" style="margin-top:20px"><h2>${tt('Heat map: every agent, every month','خريطة الأداء: كل موظف، كل شهر')}</h2>
-  <div class="scroll"><table class="heat"><thead><tr><th>${L.agent}</th>${hm.map(x=>`<th>${L.short[x]}</th>`).join('')}</tr></thead><tbody>
-  ${TEAMS.map((tm,ti)=>`<tr class="tg"><td colspan="${hm.length+1}" style="color:${TC[ti]}">${esc(tn(ti))} · ${N(f2(AVG[ti][m]))}</td></tr>`+tm.agents.map(a=>`<tr><td><bdi>${esc(a.n)}</bdi></td>${hm.map(x=>{const r=a.r.find(z=>z.m===x);if(!r)return '<td class="hc"></td>';const [bg,fg]=heatC(r.c);return `<td class="hc"><span style="background:${bg};color:${fg}" title="${esc(pl(r.p))}">${f2(r.c)}</span></td>`}).join('')}</tr>`).join('')).join('')}
-  </tbody></table></div>
-  <div class="hkey"><span><i style="background:#eef1f8"></i>4.95+</span><span><i style="background:#1f5a3e"></i>4.80–4.94</span><span><i style="background:#2c4638"></i>4.50–4.79</span><span><i style="background:#2a2f45"></i>4.00–4.49</span><span><i style="background:#5a2e22"></i>${tt('under 4.00','أقل من 4.00')}</span></div></div>
-
  <div class="box mtg" style="margin-top:20px"><h2>${tt('1-to-1 meetings log','سجل الاجتماعات الفردية')}</h2>
   <p class="small">${tt('Every 1-to-1 meeting recorded across all teams, newest first.','كل الاجتماعات الفردية المسجّلة في جميع الفرق، الأحدث أولاً.')}</p>
   <div class="mtc">${TEAMS.map((tm,ti)=>{const c=tm.agents.reduce((s,a)=>s+mtList(a.n).length,0),met=tm.agents.filter(a=>mtList(a.n).length).length;return `<div class="mtk" style="--tc:${TC[ti]}"><div class="rn">${esc(tn(ti))}</div><div class="kv">${N(c)}</div><div class="small">${tt('meetings','اجتماعات')} · ${N(met+'/'+tm.agents.length)} ${tt('agents met','موظفين')}</div></div>`}).join('')}</div>
@@ -455,6 +452,7 @@ function supervisor(){view=['sup'];const m=lastM,pm=MONTHS[MONTHS.indexOf(m)-1];
  </div>
  <div class="foot"><button id="out">${L.closeL}</button><span class="small">${tt('Composite scores out of 5. Each team leader sees only their own team.','النتائج الإجمالية من 5. كل قائد فريق يرى فريقه فقط.')}</span></div></section>`;
  bindLang();supChart();document.getElementById('out').onclick=()=>gate(null);window.scrollTo(0,0);
+ app.querySelectorAll('.rc[data-ti]').forEach(c=>{const go=()=>leader(+c.dataset.ti,true);c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go()}});
 }
 
 function tlHTML(){const m=lastM,pm=MONTHS[MONTHS.indexOf(m)-1],TL=[['Hussain','حسين'],['Hajer','هاجر'],['Noora','نورة']];
