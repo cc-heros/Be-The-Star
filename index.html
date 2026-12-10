@@ -336,6 +336,13 @@ function mtHTML(n){const M=mtList(n);if(!M.length)return '';const li=a=>a.map(t=
  ${m.n&&m.n.length?`<h4>${L.mtNotes}</h4><ul class="tips">${li(m.n)}</ul>`:''}
  ${m.a&&m.a.length?`<h4>${L.mtAct}</h4><ul class="tips good">${li(m.a)}</ul>`:''}</div>`).join('')}</div>`}
 function mtBanner(n){const M=mtList(n);if(!M.length)return '';const k='mt-seen-'+n;if(store(k)===M[0].d)return '';return `<div class="nb" id="nb"><span class="nbd"></span><span>${L.mtNew(esc(fmtD(M[0].d)))}</span></div>`}
+
+function mtLogHTML(list){if(!list.length)return `<p class="small" style="margin-top:12px">${tt('No meetings recorded yet.','لا توجد اجتماعات مسجّلة بعد.')}</p>`;
+ return list.map(({a,m})=>`<div class="m"><div class="mh"><div><span class="md">${esc(fmtD(m.d))}</span> · <b><bdi>${esc(a.n)}</bdi></b> <span class="small">· ${esc(tn(a.t))}</span></div><div class="small">${L.mtBy} ${esc(m.by||'')}</div></div>
+ ${m.t&&m.t.length?`<div>${m.t.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:''}
+ ${m.n&&m.n.length?`<h4>${L.mtNotes}</h4><ul class="tips">${m.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${m.a&&m.a.length?`<h4>${L.mtAct}</h4><ul class="tips good">${m.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join('')}
+function mtCollect(agents){const all=[];agents.forEach(a=>mtList(a.n).forEach(m=>all.push({a,m})));return all.sort((x,y)=>y.m.d<x.m.d?-1:1)}
 function card(i){view=['card',i];const a=D.agents[i],r=a.r,Lr=r[r.length-1],P=r[r.length-2],first=/^(Al|El)$/i.test(a.n.split(' ')[0])?a.n.split(' ').slice(0,2).join(' '):a.n.split(' ')[0];
  const d=P?Lr.c-P.c:0,best=r.reduce((b,x)=>x.c>b.c?x:b,r[0]);
  const sorted=KEYS.map(k=>({k:k,name:L.metrics[k],tips:L.tips[k],v:Lr[k]})).sort((x,y)=>x.v-y.v);
@@ -382,6 +389,7 @@ function leader(ti,fromSup){view=['leader',ti,fromSup];const TM=TEAMS[ti],TA=AVG
  <p>${L.lnote}</p>
  <div class="box scroll"><table><thead><tr><th>${L.agent}</th><th>${L.perf}</th><th>${L.comp}</th><th>${L.change}</th><th>${L.coachOn}</th><th>${L.mtLast}</th></tr></thead><tbody>
  ${rows.map(x=>`<tr><td>${esc(x.n)}</td><td><span class="chip ${esc(x.Lr.p.split(' ')[0])}">${esc(pl(x.Lr.p))}</span></td><td><b>${f2(x.Lr.c)}</b></td><td class="${x.d>=0?'up':'down'}">${x.d==null?'–':(x.d>=0?'▲ ':'▼ ')+N(Math.abs(x.d).toFixed(2))}</td><td>${x.low.v>=5?L.allAt5:esc(x.low.n)+' ('+N(f2(x.low.v))+')'}</td><td>${(()=>{const M=mtList(x.n);return M.length?esc(fmtD(M[0].d)):L.mtNone})()}</td></tr>`).join('')}</tbody></table></div>
+ <div class="box mtg" style="margin-top:20px"><h2>${tt('1-to-1 meetings','الاجتماعات الفردية')}</h2><p class="small">${(()=>{const c=mtCollect(TM.agents).length,met=TM.agents.filter(a=>mtList(a.n).length).length;return tt(`${c} meeting${c===1?'':'s'} recorded · ${met} of ${TM.agents.length} agents met. Newest first.`,`${c} اجتماع مسجّل · ${met} من ${TM.agents.length} موظفين. الأحدث أولاً.`)})()}</p>${mtLogHTML(mtCollect(TM.agents))}</div>
  <div class="box" style="margin-top:20px"><h2>${L.starT}</h2><div class="scroll"><table><thead><tr><th>${L.month}</th><th>${L.star}</th><th>${L.lavg}</th></tr></thead><tbody>${MONTHS.filter(m=>TA[m]).reverse().map(m=>`<tr><td>${mn(m)}</td><td>${esc(teamStar(ti,m).join(' & '))}</td><td>${f2(TA[m])}</td></tr>`).join('')}</tbody></table></div></div>
  <div class="box" style="margin-top:20px"><h2>${lang==='ar'?'مقارنة الفرق':'Teams compared'}</h2><div class="scroll"><table><thead><tr><th>${lang==='ar'?'الفريق':'Team'}</th>${MONTHS.filter(m=>avg[m]).slice(-4).map(m=>`<th>${L.short[m]}</th>`).join('')}</tr></thead><tbody>${TEAMS.map((x,j)=>`<tr${j===ti?' style="font-weight:600"':''}><td>${esc(tn(j))}</td>${MONTHS.filter(m=>avg[m]).slice(-4).map(m=>`<td>${f2(AVG[j][m])}</td>`).join('')}</tr>`).join('')}<tr><td class="small">${lang==='ar'?'جميع الفرق':'All teams'}</td>${MONTHS.filter(m=>avg[m]).slice(-4).map(m=>`<td class="small">${f2(avg[m])}</td>`).join('')}</tr></tbody></table></div><div class="small" style="margin-top:8px">${lang==='ar'?'متوسط النتيجة الإجمالية لآخر 4 أشهر.':'Average composite score, last 4 months.'}</div></div>
  <div class="foot">${fromSup?`<button id="back" class="backs">← ${tt('Back to Supervisor Dashboard','العودة إلى لوحة المشرف')}</button>`:''}<button id="out">${L.closeL}</button></div></section>`;
@@ -443,12 +451,7 @@ function supervisor(){view=['sup'];const m=lastM,pm=MONTHS[MONTHS.indexOf(m)-1];
  <div class="box mtg" style="margin-top:20px"><h2>${tt('1-to-1 meetings log','سجل الاجتماعات الفردية')}</h2>
   <p class="small">${tt('Every 1-to-1 meeting recorded across all teams, newest first.','كل الاجتماعات الفردية المسجّلة في جميع الفرق، الأحدث أولاً.')}</p>
   <div class="mtc">${TEAMS.map((tm,ti)=>{const c=tm.agents.reduce((s,a)=>s+mtList(a.n).length,0),met=tm.agents.filter(a=>mtList(a.n).length).length;return `<div class="mtk" style="--tc:${TC[ti]}"><div class="rn">${esc(tn(ti))}</div><div class="kv">${N(c)}</div><div class="small">${tt('meetings','اجتماعات')} · ${N(met+'/'+tm.agents.length)} ${tt('agents met','موظفين')}</div></div>`}).join('')}</div>
-  ${(()=>{const all=[];D.agents.forEach(a=>mtList(a.n).forEach(m=>all.push({a,m})));all.sort((x,y)=>y.m.d<x.m.d?-1:1);
-   if(!all.length)return `<p class="small" style="margin-top:12px">${tt('No meetings recorded yet.','لا توجد اجتماعات مسجّلة بعد.')}</p>`;
-   return all.map(({a,m})=>`<div class="m"><div class="mh"><div><span class="md">${esc(fmtD(m.d))}</span> · <b><bdi>${esc(a.n)}</bdi></b> <span class="small">· ${esc(tn(a.t))}</span></div><div class="small">${L.mtBy} ${esc(m.by||'')}</div></div>
-   ${m.t&&m.t.length?`<div>${m.t.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:''}
-   ${m.n&&m.n.length?`<h4>${L.mtNotes}</h4><ul class="tips">${m.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-   ${m.a&&m.a.length?`<h4>${L.mtAct}</h4><ul class="tips good">${m.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join('')})()}
+  ${mtLogHTML(mtCollect(D.agents))}
  </div>
  <div class="foot"><button id="out">${L.closeL}</button><span class="small">${tt('Composite scores out of 5. Each team leader sees only their own team.','النتائج الإجمالية من 5. كل قائد فريق يرى فريقه فقط.')}</span></div></section>`;
  bindLang();supChart();document.getElementById('out').onclick=()=>gate(null);window.scrollTo(0,0);
